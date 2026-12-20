@@ -1,0 +1,21 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:02+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q --hypothesis-show-statistics tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event
+[stdout]
+.                                                                        [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (5.31 seconds):
+    - Typical runtimes: ~ 1-8 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 77 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+1 passed in 5.58s
+[stderr]
+exit=0
+end=2026-12-20T01:00:08+00:00
+

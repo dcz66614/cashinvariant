@@ -1,0 +1,3 @@
+b126d921c87517a237e2e5a0538ef4ab90c30bfbc0371c878884dd4ebbb90742  release/RELEASE_MANIFEST.json
+d692ba8e3fbc5b18ca8ff6151d42e6ffdc96b0a33e0497c2eafda0fee639dfef  release/cashinvariant-1.0.2-py3-none-any.whl
+fb65e7f5c752dee256d473141dcc6820e147bd9f269f0f0123fcc4bb640cdd35  release/cashinvariant-1.0.2.tar.gz

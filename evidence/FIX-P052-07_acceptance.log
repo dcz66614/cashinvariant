@@ -1,0 +1,90 @@
+FIX-P052-07 acceptance evidence (final-review R1 findings R1-02, R1-03)
+base_commit=b33bca8 (T016 freeze 1.0.0)
+fix_commit=a73181f477a08a9dc6d34bb590b65a82eacec863
+date=2026-12-20
+
+== Fix summary ==
+R1-02: the programmatic entry now enforces the same v1 field contract
+as the JSON loader. structural_reason (invariants.py) mirrors every
+schema.py field constraint by hand: the schema literal
+(cashinvariant.events/v1), account.mode == CASH_LONG_ONLY,
+currency_exponent in 0..18, QuantityString for OrderAccepted.qty and
+Fill.qty, PriceString for Fill.price, the CashAdjustment kind
+enumeration and kind/sign rule, alongside the previously mirrored
+identifiers, currency pattern, rounding/policy literals, position
+decimal strings, snapshot source kinds, and strict integer types.
+The former _finite_decimal check (any finite Decimal, so "-1", "1E2",
+"0" all passed) is replaced by the contract regexes. The per-event
+type literal stays with identity_error (UNKNOWN_EVENT_TYPE, matching
+the loader). The mirror remains manual — no whole-stream Pydantic
+re-validation on the validate_stream hot path — with equivalence
+pinned by dual-entry tests (ADR-004).
+
+R1-03: CashAdjustment (schema.py) carries a model validator:
+DEPOSIT requires amount_minor > 0, WITHDRAWAL requires
+amount_minor < 0, OTHER is unrestricted (any integer, including 0
+and negatives). The constraint also enters the published JSON Schema
+via json_schema_extra allOf/if-then (exclusiveMinimum 0 for DEPOSIT,
+exclusiveMaximum 0 for WITHDRAWAL); schemas/events-v1.schema.json was
+regenerated from the models and differs only by that allOf block.
+Violations take the existing SCHEMA_VALIDATION_ERROR/INVALID_INPUT
+path (CLI exit 2). Fee.amount_minor keeps its documented convention
+(negative = rebate) and is unrestricted.
+
+Precedence consequence (ADR-004): a programmatically injected
+out-of-range currency_exponent now reports SCHEMA_VALIDATION_ERROR
+from the structural pass, matching the JSON loader, instead of
+NUMERIC_RANGE_EXCEEDED from the later bounds pass; the one affected
+FIX-P052-06 regression test was updated to assert the
+loader-equivalent code. Status/exit unchanged (INVALID_INPUT/2).
+
+No formula, rounding, or invariant semantics changed; legal streams
+produce byte-identical reports (golden 14/14 below).
+
+== R1 reproduction probes (both entries, after the fix) ==
+Before the fix: CI-A with buy price -1 returned PASS via the API
+(cash 10583); DEPOSIT -100 and WITHDRAWAL +100 returned PASS via the
+CLI as reverse adjustments. After the fix:
+
+CI-A fill price -1 (R1-02 repro): json=SCHEMA_VALIDATION_ERROR programmatic=INVALID_INPUT/SCHEMA_VALIDATION_ERROR
+CI-A fill price 1E2: json=SCHEMA_VALIDATION_ERROR programmatic=INVALID_INPUT/SCHEMA_VALIDATION_ERROR
+CI-A fill qty 0: json=SCHEMA_VALIDATION_ERROR programmatic=INVALID_INPUT/SCHEMA_VALIDATION_ERROR
+CI-A mode MARGIN: json=SCHEMA_VALIDATION_ERROR programmatic=INVALID_INPUT/SCHEMA_VALIDATION_ERROR
+CI-D DEPOSIT -100 (R1-03 repro): json=SCHEMA_VALIDATION_ERROR programmatic=INVALID_INPUT/SCHEMA_VALIDATION_ERROR
+CI-D WITHDRAWAL +100: json=SCHEMA_VALIDATION_ERROR programmatic=INVALID_INPUT/SCHEMA_VALIDATION_ERROR
+CI-D DEPOSIT 0: json=SCHEMA_VALIDATION_ERROR programmatic=INVALID_INPUT/SCHEMA_VALIDATION_ERROR
+CI-A-valid-buy.json unmodified: PASS
+CI-D-deposit-withdraw.json unmodified: PASS
+
+== Tests ==
+$ TMPDIR=~/workspace/tmp-cache/tmp .venv/bin/python -m pytest -q
+280 passed in 25.46s (232 at T016 + 48 new in tests/test_r1_fixes.py:
+16 illegal variants x 2 entries — fill price -1/1E2/-0.5, fill qty
+0/-3/1E1, order qty 0, mode MARGIN, exponent 19/-1, schema v2,
+DEPOSIT -100/0, WITHDRAWAL +100/0, kind WIRE — each asserted as
+loader SCHEMA_VALIDATION_ERROR and programmatic
+INVALID_INPUT/SCHEMA_VALIDATION_ERROR; CLI DEPOSIT -100 exit 2;
+published-JSON-Schema rejection of the 4 sign-contradictory variants
+and acceptance of OTHER -100/0/+100; positive controls DEPOSIT +100,
+WITHDRAWAL -100, OTHER -100/+100/0, zero price with fractional qty,
+CI-A/CI-D unmodified PASS). One FIX-P052-06 test updated for the
+exponent precedence change above.
+
+== verify_s0 (perf gate + full gates) ==
+$ TMPDIR=~/workspace/tmp-cache/tmp .venv/bin/python scripts/verify_s0.py --seed 20261129
+exit=0 (T013 PASS; evidence/T013_ACCEPTANCE.md refreshed)
+Benchmarking validate_stream (three warmups and ten timed runs per size).
+10,000 events: median 0.617s, P95 0.819s, all reports PASS: True, gate PASS (limit 2s)
+100,000 events: median 4.176s, P95 8.552s, all reports PASS: True, gate PASS (limit 10s)
+Medians are comparable to FIX-P052-06 (10k 0.299s, 100k 4.035s); the
+100k P95 was measured under concurrent load on this host. The added
+regex checks replace Decimal construction, so the structural pass is
+not slower than before. Golden fixtures 14/14, oracle parity
+1000/1000, property 2000 cases, CLI mapping 4/4, UI E2E 8/8, offline
+scan clean — all PASS.
+
+== CLI exit checks ==
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json
+PASS (3 events), exit 0
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json
+FAIL (5 events), exit 1

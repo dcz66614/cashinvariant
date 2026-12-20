@@ -1,0 +1,133 @@
+FIX-P052-08 acceptance evidence (final-review R1 non-blocking findings)
+base_commit=5da69cb (FIX-P052-07 evidence)
+fix_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+date=2026-12-20
+
+== Fix summary ==
+(a) Packaged golden fixtures. The 14 examples/fixtures/*.json files are
+copied byte-for-byte to src/cashinvariant/fixtures/ and shipped as
+package data ([tool.setuptools.package-data] cashinvariant =
+["fixtures/*.json"] in pyproject.toml; MANIFEST.in gains
+"recursive-include src/cashinvariant/fixtures *.json" so the sdist
+carries them too). src/cashinvariant/ui/app.py no longer derives
+FIXTURE_DIR from __file__ (which pointed into site-packages under a
+non-editable install and broke E2E collection): _fixture_dir() prefers
+importlib.resources.files("cashinvariant") / "fixtures" and falls
+back to the checkout's examples/fixtures only when the packaged
+directory is absent. The UI fixture selector and audit_input behavior
+are unchanged. README now states that the full test suite runs under
+both editable and non-editable installs.
+
+(b) Covering-snapshot evidence wording. SnapshotEvidence
+(src/cashinvariant/schema.py) gains the additive optional field
+covering_snapshot_present: bool = False, so pre-fix reports remain
+readable. diagnostics._snapshot_evidence() sets it when an
+AccountSnapshot of any source_kind sits after the last financial
+event (FILL/FEE/CASH_ADJUSTMENT); with no financial events any
+snapshot covers, the same basis as independent_external_proof, whose
+logic is unchanged. ui.components.evidence_warning() (used by both
+export.py and ui/app.py, rendered from the report alone) is now
+three-state: independent_external_proof -> None; covering present but
+not independent proof -> "Snapshot evidence covering the latest
+financial activity ({kinds}) is derived and does not constitute
+independent external proof."; no covering snapshot -> "No snapshot
+covers the latest financial activity. Snapshot evidence ({kinds})
+does not constitute independent external proof." Empty source_kinds
+still returns None. schemas/report-v1.schema.json was regenerated
+from the Pydantic models (json.dumps(indent=2) of
+{"$schema": ..., **AuditReport.model_json_schema()}); the diff is the
+one new property (default false, not required). Serialized reports
+follow the existing exclude_defaults convention: the field is
+emitted when true and omitted when false, where readers default it
+to false. ADR-003 gains a dated FIX-P052-08 addendum and
+docs/SCHEMA.md documents the field.
+
+Existing exact-report assertions updated for the additive field, each
+because the asserted stream's snapshot covers its last financial
+event: tests/test_schema.py GOLDEN_REPORT snapshot_evidence (seq-5
+snapshot after the seq-4 fill) and tests/test_review_fixes.py
+derived-probe payload (CI-A snapshot covers its fill). No status,
+exit code, or golden outcome changed (14/14 below).
+
+== Probes ==
+(b) three warning states, via validate_stream + evidence_warning:
+covering+independent: status=PASS covering=True independent=True kinds=['engine_reported']
+  warning=None
+  wire snapshot_evidence={'covering_snapshot_present': True, 'independent_external_proof': True, 'source_kinds': ['engine_reported']}
+covering+derived: status=PASS covering=True independent=False kinds=['engine_calculated']
+  warning='Snapshot evidence covering the latest financial activity (engine_calculated) is derived and does not constitute independent external proof.'
+  wire snapshot_evidence={'covering_snapshot_present': True, 'independent_external_proof': False, 'source_kinds': ['engine_calculated']}
+opening-only+later fill: status=INCOMPLETE covering=False independent=False kinds=['engine_reported']
+  warning='No snapshot covers the latest financial activity. Snapshot evidence (engine_reported) does not constitute independent external proof.'
+  wire snapshot_evidence={'independent_external_proof': False, 'source_kinds': ['engine_reported']}
+Before the fix the opening-only case produced the covering wording
+("Snapshot evidence covering the latest financial activity
+(engine_reported) is derived ...") although no snapshot covered the
+fill.
+
+(a) non-editable install probe (fresh venv, wheel installed non -e,
+run from the clean source copy):
+cashinvariant_file= /home/hatch/workspace/tmp-cache/fix08-venv/lib/python3.12/site-packages/cashinvariant/__init__.py
+FIXTURE_DIR= /home/hatch/workspace/tmp-cache/fix08-venv/lib/python3.12/site-packages/cashinvariant/fixtures
+fixtures= 14
+CI-A status= PASS
+snapshot_evidence= source_kinds=['engine_reported'] independent_external_proof=True covering_snapshot_present=True
+
+Build inventory (.venv/bin/python -m build):
+wheel fixtures 14 (cashinvariant/fixtures/CI-*.json)
+sdist src fixtures 14, examples fixtures 14
+
+== Tests ==
+Editable install (existing .venv, editable):
+$ TMPDIR=~/workspace/tmp-cache/tmp .venv/bin/python -m pytest -q
+288 passed in 23.12s
+(280 at FIX-P052-07 + 8 new in tests/test_fix_p052_08.py:
+packaged-vs-examples byte-for-byte fixture identity with skip when
+the packaged copy is absent, FIXTURE_DIR resolves to 14 fixtures,
+covering+independent / covering+derived / opening-only warning
+states each asserted schema-valid against the published report
+schema, no-snapshot warning stays None, snapshot without financial
+events covers, and a pre-fix report without covering_snapshot_present
+still validates and reads as False.)
+
+Non-editable install:
+$ .venv/bin/python -m build
+Successfully built cashinvariant-1.0.0.tar.gz and cashinvariant-1.0.0-py3-none-any.whl
+$ python -m venv ~/workspace/tmp-cache/fix08-venv
+$ ~/workspace/tmp-cache/fix08-venv/bin/pip install dist/cashinvariant-1.0.0-py3-none-any.whl pytest hypothesis jsonschema
+Successfully installed ... cashinvariant-1.0.0 ...
+Clean source copy: repository copied to
+~/workspace/tmp-cache/fix08-clean with .venv, .git, every
+__pycache__, and build/dist/out/.pytest_cache/.hypothesis/
+src/cashinvariant.egg-info removed. The build and both test runs
+were made on the exact tree committed as fix_commit above (no code
+changed between the build and the commit).
+$ cd ~/workspace/tmp-cache/fix08-clean
+$ TMPDIR=~/workspace/tmp-cache/tmp ~/workspace/tmp-cache/fix08-venv/bin/python -m pytest -q
+288 passed in 21.45s
+Zero collection errors: the E2E modules that previously failed to
+collect under a non-editable install (tests/e2e/test_ui_smoke.py
+importing FIXTURE_DIR from cashinvariant.ui.app, and
+tests/e2e/test_acceptance.py importing from test_ui_smoke) now
+collect and pass against the site-packages fixtures.
+
+== verify_s0 (perf gate + full gates) ==
+$ TMPDIR=~/workspace/tmp-cache/tmp .venv/bin/python scripts/verify_s0.py --seed 20261129
+exit=0 (T013 PASS; evidence/T013_ACCEPTANCE.md refreshed,
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf)
+Benchmarking validate_stream (three warmups and ten timed runs per size).
+10,000 events: median 0.299s, P95 0.327s, all reports PASS: True, gate PASS (limit 2s)
+100,000 events: median 4.419s, P95 4.816s, all reports PASS: True, gate PASS (limit 10s)
+Full suite inside verify_s0: 288 passed, exit 0. Golden fixtures
+14/14 (14/14 CLI, 25 pytest checks), oracle parity 1000/1000,
+property 2000 cases, mutation 5/5, CLI mapping 4/4, UI E2E 8/8,
+offline scan clean — all PASS.
+
+== CLI exit checks ==
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report <tmp>/fix08-ci-a.json
+PASS (3 events), exit 0
+snapshot_evidence={'covering_snapshot_present': True, 'independent_external_proof': True, 'source_kinds': ['engine_reported']}
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report <tmp>/fix08-ci-g.json
+FAIL (5 events), exit 1
+
+release/ frozen artifacts untouched. No final review sent.

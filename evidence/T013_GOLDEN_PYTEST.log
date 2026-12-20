@@ -1,0 +1,11 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:01+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q tests/golden
+[stdout]
+.........................                                                [100%]
+25 passed in 0.62s
+[stderr]
+exit=0
+end=2026-12-20T01:00:02+00:00
+

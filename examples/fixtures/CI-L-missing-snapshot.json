@@ -1,0 +1,55 @@
+{
+  "account": {
+    "account_id": "SYNTH-CI-L",
+    "currency": "USD",
+    "currency_exponent": 2,
+    "mode": "CASH_LONG_ONLY",
+    "opening_cash_minor": 10383,
+    "opening_positions": {},
+    "rounding": "ROUND_HALF_EVEN"
+  },
+  "coverage": {
+    "complete": true,
+    "snapshot_policy": "after_each_financial_event"
+  },
+  "events": [
+    {
+      "event_id": "e1",
+      "instrument": "ABC",
+      "order_id": "o1",
+      "qty": "2",
+      "seq": 1,
+      "side": "BUY",
+      "type": "ORDER_ACCEPTED"
+    },
+    {
+      "event_id": "e2",
+      "fill_id": "f1",
+      "order_id": "o1",
+      "price": "2.00",
+      "qty": "1",
+      "seq": 2,
+      "type": "FILL"
+    },
+    {
+      "cash_minor": 10183,
+      "event_id": "e3",
+      "positions": {
+        "ABC": "1"
+      },
+      "seq": 3,
+      "source_kind": "engine_reported",
+      "type": "ACCOUNT_SNAPSHOT"
+    },
+    {
+      "event_id": "e4",
+      "fill_id": "f2",
+      "order_id": "o1",
+      "price": "2.00",
+      "qty": "1",
+      "seq": 4,
+      "type": "FILL"
+    }
+  ],
+  "schema": "cashinvariant.events/v1"
+}

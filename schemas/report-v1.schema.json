@@ -1,0 +1,659 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "InvariantSummary": {
+      "additionalProperties": false,
+      "description": "Wire summary of one invariant evaluation (ADR-003).",
+      "properties": {
+        "invariant_id": {
+          "enum": [
+            "INV-01",
+            "INV-02",
+            "INV-03",
+            "INV-04",
+            "INV-05",
+            "INV-06",
+            "INV-07",
+            "INV-08",
+            "INV-09",
+            "INV-10"
+          ],
+          "title": "Invariant Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INCOMPLETE",
+            "NOT_EVALUATED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "trigger_count": {
+          "minimum": 0,
+          "title": "Trigger Count",
+          "type": "integer"
+        },
+        "first_seq": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "First Seq"
+        }
+      },
+      "required": [
+        "invariant_id",
+        "status",
+        "trigger_count",
+        "first_seq"
+      ],
+      "title": "InvariantSummary",
+      "type": "object"
+    },
+    "ReportReason": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "INPUT_READ_ERROR",
+                "INPUT_TOO_LARGE",
+                "INVALID_UTF8",
+                "INVALID_JSON",
+                "DUPLICATE_JSON_KEY",
+                "INVALID_NUMBER",
+                "SCHEMA_VALIDATION_ERROR",
+                "TOO_MANY_EVENTS",
+                "UNKNOWN_EVENT_TYPE",
+                "DUPLICATE_EVENT_ID",
+                "NON_INCREASING_SEQ",
+                "DUPLICATE_ORDER_ID",
+                "DUPLICATE_FILL_ID",
+                "DUPLICATE_ADJUSTMENT_ID",
+                "NUMERIC_RANGE_EXCEEDED"
+              ],
+              "type": "string"
+            },
+            {
+              "enum": [
+                "STREAM_DECLARED_INCOMPLETE",
+                "SNAPSHOT_COVERAGE_GAP"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "Code"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ReportReason",
+      "type": "object"
+    },
+    "SnapshotEvidence": {
+      "additionalProperties": false,
+      "description": "Provenance qualification for the snapshots in a report (ADR-003).",
+      "properties": {
+        "source_kinds": {
+          "items": {
+            "enum": [
+              "engine_reported",
+              "engine_calculated",
+              "exporter_normalized"
+            ],
+            "type": "string"
+          },
+          "title": "Source Kinds",
+          "type": "array"
+        },
+        "independent_external_proof": {
+          "title": "Independent External Proof",
+          "type": "boolean"
+        },
+        "covering_snapshot_present": {
+          "default": false,
+          "title": "Covering Snapshot Present",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_kinds",
+        "independent_external_proof"
+      ],
+      "title": "SnapshotEvidence",
+      "type": "object"
+    },
+    "StateMismatch": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "causal_event_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Causal Event Ids",
+          "type": "array"
+        },
+        "expected_cash_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Cash Minor"
+        },
+        "observed_cash_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Cash Minor"
+        },
+        "delta_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta Minor"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "expected_positions": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+                "type": "string"
+              },
+              "propertyNames": {
+                "minLength": 1
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Positions"
+        },
+        "observed_positions": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+                "type": "string"
+              },
+              "propertyNames": {
+                "minLength": 1
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Positions"
+        },
+        "expected_fees_total_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Fees Total Minor"
+        },
+        "observed_fees_total_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Fees Total Minor"
+        },
+        "source_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "engine_reported",
+                "engine_calculated",
+                "exporter_normalized"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Kind"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "causal_event_ids"
+      ],
+      "title": "StateMismatch",
+      "type": "object"
+    },
+    "Violation": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "invariant_id": {
+          "enum": [
+            "INV-01",
+            "INV-02",
+            "INV-03",
+            "INV-04",
+            "INV-05",
+            "INV-06",
+            "INV-07",
+            "INV-08",
+            "INV-09",
+            "INV-10"
+          ],
+          "title": "Invariant Id",
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "EVENT_IDENTITY_OR_ORDER",
+            "INVALID_ORDER_REFERENCE",
+            "OVERFILL",
+            "CASH_MISMATCH",
+            "POSITION_MISMATCH",
+            "CASH_LIMIT_BREACH",
+            "POSITION_LIMIT_BREACH",
+            "INVALID_FEE_ASSOCIATION",
+            "UNBALANCED_ENTRY",
+            "SNAPSHOT_COVERAGE_GAP",
+            "FEE_TOTAL_MISMATCH"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "related_event_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Related Event Ids",
+          "type": "array"
+        },
+        "expected_cash_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Cash Minor"
+        },
+        "observed_cash_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Cash Minor"
+        },
+        "expected_positions": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+                "type": "string"
+              },
+              "propertyNames": {
+                "minLength": 1
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Positions"
+        },
+        "observed_positions": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+                "type": "string"
+              },
+              "propertyNames": {
+                "minLength": 1
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Positions"
+        },
+        "expected_fees_total_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Fees Total Minor"
+        },
+        "observed_fees_total_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Fees Total Minor"
+        },
+        "expected_qty": {
+          "anyOf": [
+            {
+              "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Qty"
+        },
+        "observed_qty": {
+          "anyOf": [
+            {
+              "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Qty"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "invariant_id",
+        "code",
+        "related_event_ids"
+      ],
+      "title": "Violation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INVALID_INPUT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "INPUT_READ_ERROR",
+                  "INPUT_TOO_LARGE",
+                  "INVALID_UTF8",
+                  "INVALID_JSON",
+                  "DUPLICATE_JSON_KEY",
+                  "INVALID_NUMBER",
+                  "SCHEMA_VALIDATION_ERROR",
+                  "TOO_MANY_EVENTS",
+                  "UNKNOWN_EVENT_TYPE",
+                  "DUPLICATE_EVENT_ID",
+                  "NON_INCREASING_SEQ",
+                  "DUPLICATE_ORDER_ID",
+                  "DUPLICATE_FILL_ID",
+                  "DUPLICATE_ADJUSTMENT_ID",
+                  "NUMERIC_RANGE_EXCEEDED"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INCOMPLETE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "STREAM_DECLARED_INCOMPLETE",
+                  "SNAPSHOT_COVERAGE_GAP"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "cashinvariant.report/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INCOMPLETE",
+        "INVALID_INPUT"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "input_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Input Sha256"
+    },
+    "event_count": {
+      "minimum": 0,
+      "title": "Event Count",
+      "type": "integer"
+    },
+    "first_violation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Violation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "first_state_mismatch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StateMismatch"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportReason"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "snapshot_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SnapshotEvidence"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "invariant_results": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/InvariantSummary"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Invariant Results"
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "input_sha256",
+    "event_count"
+  ],
+  "title": "AuditReport",
+  "type": "object"
+}

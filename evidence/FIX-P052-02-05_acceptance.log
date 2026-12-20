@@ -1,0 +1,53 @@
+FIX-P052-02..05 acceptance log (T014 review fixes: 5 P1, 3 P2, 1 P3)
+Date (UTC): 2026-12-20T00:13:01Z
+Base: ed02872 (T014 independent review)
+
+Commits:
+60912c7 FIX-P052-05: qualify snapshot evidence, expose invariant results, timeline detail, full notices (P2-1..P2-3, P3)
+b1b6be1 FIX-P052-04: bound currency_exponent to 0..18 and magnitudes to 10^30 (P1-5)
+19dce17 FIX-P052-03: fee-total mismatch fails INV-08; none policy needs terminal evidence (P1-3, P1-4)
+7143cd2 FIX-P052-02: reject duplicate order/fill/adjustment identities (P1-1, P1-2)
+
+== pytest: .venv/bin/python -m pytest -q ==
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 97%]
+.....                                                                    [100%]
+221 passed in 19.61s
+
+== Reviewer probe re-run (reviews/REVIEW_REPORT.md probe block, verbatim) ==
+Expected after fixes: fees FAIL/1 FEE_TOTAL_MISMATCH; derived PASS/0 with source visible + warning;
+duplicate INVALID_INPUT/2 DUPLICATE_FILL_ID; reset INVALID_INPUT/2 DUPLICATE_ORDER_ID;
+none INCOMPLETE/3 SNAPSHOT_COVERAGE_GAP; adjustment INVALID_INPUT/2 DUPLICATE_ADJUSTMENT_ID;
+bounds INVALID_INPUT/2 with report written. Controls unchanged (extra/gap/partial/even/up/sell/early/fx/float/middle).
+Observed:
+fees 1 FAIL FEE_TOTAL_MISMATCH
+derived 0 PASS 
+derived source visible: True | warning: True
+extra 1 FAIL POSITION_MISMATCH
+gap 0 PASS 
+partial 3 INCOMPLETE STREAM_DECLARED_INCOMPLETE
+even 0 PASS 
+up 0 PASS 
+sell 0 PASS 
+early 1 FAIL INVALID_FEE_ASSOCIATION
+fx 1 FAIL INVALID_FEE_ASSOCIATION
+float 2 INVALID_INPUT INVALID_NUMBER
+duplicate 2 INVALID_INPUT DUPLICATE_FILL_ID
+reset 2 INVALID_INPUT DUPLICATE_ORDER_ID
+middle 3 INCOMPLETE SNAPSHOT_COVERAGE_GAP
+none 3 INCOMPLETE SNAPSHOT_COVERAGE_GAP
+adjustment 2 INVALID_INPUT DUPLICATE_ADJUSTMENT_ID
+bounds 2 INVALID_INPUT SCHEMA_VALIDATION_ERROR
+
+== verify_s0: .venv/bin/python scripts/verify_s0.py --seed 20261129 ==
+10,000 events: median 0.298s, P95 0.337s, all reports PASS: True, gate PASS
+100,000 events: median 3.889s, P95 4.283s, all reports PASS: True, gate PASS
+T013 PASS. See evidence/T013_ACCEPTANCE.md.
+exit=0
+
+Golden 14 outcomes unchanged (tests/golden passes; verify_s0 EXPECTED table passes).
+Existing tests: 182 -> 221 passed. Expectation changes, each justified in its commit:
+- tests/test_diagnostics.py fee test now asserts FAIL/INV-08 FEE_TOTAL_MISMATCH (P1-3).
+- tests/test_schema.py GOLDEN_REPORT gained ADR-003 snapshot_evidence + invariant_results (P2-1/P2-2).
+- tests/e2e/test_ui_smoke.py timeline expectation gained P2-3 detail columns.

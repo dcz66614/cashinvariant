@@ -1,0 +1,248 @@
+$ .venv/bin/python -m pytest -q tests/property tests/mutation --hypothesis-show-statistics
+Hypothesis settings: derandomize=True, max_examples=1000 per property
+.......                                                                  [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (6.11 seconds):
+    - Typical runtimes: ~ 1-13 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 83 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed:
+
+  - during generate phase (7.97 seconds):
+    - Typical runtimes: ~ 1-31 ms, of which ~ 0-4 ms in data generation
+    - 1000 passing, 0 failing, and 91 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+7 passed in 14.57s
+exit=0
+
+$ .venv/bin/python -m pytest -v tests/mutation
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collecting ... collected 5 items
+
+tests/mutation/test_defect_detection.py::test_stale_buy_snapshot[dropped-cash-deduction] PASSED [ 20%]
+tests/mutation/test_defect_detection.py::test_stale_buy_snapshot[stale-position] PASSED [ 40%]
+tests/mutation/test_defect_detection.py::test_duplicate_fee PASSED       [ 60%]
+tests/mutation/test_defect_detection.py::test_overfill PASSED            [ 80%]
+tests/mutation/test_defect_detection.py::test_oversell PASSED            [100%]
+
+============================== 5 passed in 0.59s ===============================
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:16:22+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m pytest -q --hypothesis-seed=20261129 --hypothesis-show-statistics tests/property
+[stdout]
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/property/test_oracle_parity.py _____________
+ImportError while importing test module '/home/hatch/workspace/p052-establishment/P052-cashinvariant/tests/property/test_oracle_parity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/property/test_oracle_parity.py:6: in <module>
+    from cashinvariant import validate_stream
+E   ModuleNotFoundError: No module named 'cashinvariant'
+============================ Hypothesis Statistics =============================
+=========================== short test summary info ============================
+ERROR tests/property/test_oracle_parity.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.60s
+[stderr]
+exit=2
+end=2026-12-19T23:16:32+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:23:16+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m pytest -q --hypothesis-show-statistics tests/property
+[stdout]
+..                                                                       [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (37.51 seconds):
+    - Typical runtimes: ~ 1-95 ms, of which ~ 0-71 ms in data generation
+    - 1000 passing, 0 failing, and 83 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed:
+
+  - during generate phase (41.03 seconds):
+    - Typical runtimes: ~ 2-90 ms, of which ~ 0-68 ms in data generation
+    - 1000 passing, 0 failing, and 91 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+2 passed in 80.21s (0:01:20)
+[stderr]
+exit=0
+end=2026-12-19T23:24:43+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:13+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q --hypothesis-show-statistics tests/property
+[stdout]
+..                                                                       [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (6.08 seconds):
+    - Typical runtimes: ~ 1-15 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 87 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed:
+
+  - during generate phase (6.01 seconds):
+    - Typical runtimes: ~ 1-8 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 89 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+2 passed in 12.34s
+[stderr]
+exit=0
+end=2026-12-19T23:44:26+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:00+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q --hypothesis-show-statistics tests/property
+[stdout]
+..                                                                       [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (4.13 seconds):
+    - Typical runtimes: ~ 1-6 ms, of which ~ 0-2 ms in data generation
+    - 1000 passing, 0 failing, and 87 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed:
+
+  - during generate phase (4.78 seconds):
+    - Typical runtimes: ~ 1-7 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 89 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+2 passed in 9.15s
+[stderr]
+exit=0
+end=2026-12-20T00:11:09+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:34+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q --hypothesis-show-statistics tests/property
+[stdout]
+..                                                                       [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (4.66 seconds):
+    - Typical runtimes: ~ 1-7 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 77 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed:
+
+  - during generate phase (5.38 seconds):
+    - Typical runtimes: ~ 1-7 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 107 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+2 passed in 10.32s
+[stderr]
+exit=0
+end=2026-12-20T00:36:45+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:52:52+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q --hypothesis-show-statistics tests/property
+[stdout]
+..                                                                       [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (7.05 seconds):
+    - Typical runtimes: ~ 1-9 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 77 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed:
+
+  - during generate phase (9.15 seconds):
+    - Typical runtimes: ~ 1-23 ms, of which ~ 0-4 ms in data generation
+    - 1000 passing, 0 failing, and 107 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+2 passed in 16.97s
+[stderr]
+exit=0
+end=2026-12-20T00:53:11+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:08+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q --hypothesis-show-statistics tests/property
+[stdout]
+..                                                                       [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (4.91 seconds):
+    - Typical runtimes: ~ 1-8 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 77 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed:
+
+  - during generate phase (6.73 seconds):
+    - Typical runtimes: ~ 1-11 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 107 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+2 passed in 11.95s
+[stderr]
+exit=0
+end=2026-12-20T01:00:21+00:00
+

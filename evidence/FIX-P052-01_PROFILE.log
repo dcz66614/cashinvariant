@@ -1,0 +1,147 @@
+FIX-P052-01 baseline cProfile
+2026-12-19T23:42:10.594813+00:00 Linux-7.0.0-58-generic-x86_64-with-glibc2.39 3.12.3
+Preloaded scripts.verify_s0.benchmark_stream(20_000, 20261129)
+cProfile.Profile().runcall(validate_stream, stream) => PASS, 20,000 events
+         1402867 function calls (1402866 primitive calls) in 1.164 seconds
+
+   Ordered by: cumulative time
+   List reduced from 48 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.008    0.008    1.250    1.250 diagnostics.py:60(validate_stream)
+        1    0.147    0.147    0.783    0.783 ledger.py:86(replay)
+    28570    0.118    0.000    0.242    0.000 ledger.py:79(_add_quantity)
+        1    0.055    0.055    0.240    0.240 diagnostics.py:17(_snapshot_details)
+    14285    0.126    0.000    0.206    0.000 ledger.py:70(_notional)
+        1    0.057    0.057    0.192    0.192 invariants.py:152(evaluate_invariants)
+    20002    0.062    0.000    0.135    0.000 main.py:270(__init__)
+    85710    0.058    0.000    0.106    0.000 {method 'as_tuple' of 'decimal.Decimal' objects}
+    14285    0.045    0.000    0.088    0.000 dataclasses.py:1533(replace)
+    20002    0.073    0.000    0.073    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+   231435    0.058    0.000    0.058    0.000 {built-in method builtins.isinstance}
+        1    0.025    0.025    0.055    0.055 invariants.py:85(control_entries)
+    85710    0.028    0.000    0.048    0.000 <string>:1(<lambda>)
+        2    0.030    0.015    0.048    0.024 invariants.py:65(identity_error)
+    20001    0.020    0.000    0.034    0.000 invariants.py:105(position_strings)
+    42855    0.021    0.000    0.021    0.000 {built-in method decimal.localcontext}
+    85710    0.020    0.000    0.020    0.000 {built-in method __new__ of type object at 0xa44b40}
+    14285    0.018    0.000    0.018    0.000 <string>:2(__init__)
+    20001    0.010    0.000    0.018    0.000 {built-in method builtins.any}
+    97140    0.017    0.000    0.017    0.000 {built-in method builtins.getattr}
+    88579    0.017    0.000    0.017    0.000 {method 'append' of 'list' objects}
+    42855    0.017    0.000    0.017    0.000 {method '__exit__' of 'decimal.ContextManager' objects}
+    77141    0.016    0.000    0.016    0.000 {method 'get' of 'dict' objects}
+    71425    0.015    0.000    0.015    0.000 {method 'adjusted' of 'decimal.Decimal' objects}
+    42855    0.015    0.000    0.015    0.000 {built-in method builtins.max}
+    20000    0.011    0.000    0.011    0.000 {built-in method builtins.format}
+    28571    0.010    0.000    0.010    0.000 {built-in method builtins.min}
+    14285    0.006    0.000    0.010    0.000 dataclasses.py:1289(_is_dataclass_instance)
+    14285    0.009    0.000    0.009    0.000 {method 'quantize' of 'decimal.Decimal' objects}
+    40000    0.008    0.000    0.008    0.000 {method 'add' of 'set' objects}
+    39999    0.008    0.000    0.008    0.000 invariants.py:211(<genexpr>)
+    34286    0.007    0.000    0.007    0.000 {method 'values' of 'dict' objects}
+    14285    0.007    0.000    0.007    0.000 {method 'scaleb' of 'decimal.Decimal' objects}
+        1    0.002    0.002    0.006    0.006 invariants.py:117(_coverage_reason)
+    28571    0.005    0.000    0.005    0.000 {built-in method builtins.len}
+
+
+         1402867 function calls (1402866 primitive calls) in 1.164 seconds
+
+   Ordered by: internal time
+   List reduced from 48 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.147    0.147    0.783    0.783 ledger.py:86(replay)
+    14285    0.126    0.000    0.206    0.000 ledger.py:70(_notional)
+    28570    0.118    0.000    0.242    0.000 ledger.py:79(_add_quantity)
+    20002    0.073    0.000    0.073    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+    20002    0.062    0.000    0.135    0.000 main.py:270(__init__)
+    85710    0.058    0.000    0.106    0.000 {method 'as_tuple' of 'decimal.Decimal' objects}
+   231435    0.058    0.000    0.058    0.000 {built-in method builtins.isinstance}
+        1    0.057    0.057    0.192    0.192 invariants.py:152(evaluate_invariants)
+        1    0.055    0.055    0.240    0.240 diagnostics.py:17(_snapshot_details)
+    14285    0.045    0.000    0.088    0.000 dataclasses.py:1533(replace)
+        2    0.030    0.015    0.048    0.024 invariants.py:65(identity_error)
+    85710    0.028    0.000    0.048    0.000 <string>:1(<lambda>)
+        1    0.025    0.025    0.055    0.055 invariants.py:85(control_entries)
+    42855    0.021    0.000    0.021    0.000 {built-in method decimal.localcontext}
+    85710    0.020    0.000    0.020    0.000 {built-in method __new__ of type object at 0xa44b40}
+    20001    0.020    0.000    0.034    0.000 invariants.py:105(position_strings)
+    14285    0.018    0.000    0.018    0.000 <string>:2(__init__)
+    97140    0.017    0.000    0.017    0.000 {built-in method builtins.getattr}
+    88579    0.017    0.000    0.017    0.000 {method 'append' of 'list' objects}
+    42855    0.017    0.000    0.017    0.000 {method '__exit__' of 'decimal.ContextManager' objects}
+    77141    0.016    0.000    0.016    0.000 {method 'get' of 'dict' objects}
+    71425    0.015    0.000    0.015    0.000 {method 'adjusted' of 'decimal.Decimal' objects}
+    42855    0.015    0.000    0.015    0.000 {built-in method builtins.max}
+    20000    0.011    0.000    0.011    0.000 {built-in method builtins.format}
+    20001    0.010    0.000    0.018    0.000 {built-in method builtins.any}
+    28571    0.010    0.000    0.010    0.000 {built-in method builtins.min}
+    14285    0.009    0.000    0.009    0.000 {method 'quantize' of 'decimal.Decimal' objects}
+    40000    0.008    0.000    0.008    0.000 {method 'add' of 'set' objects}
+    39999    0.008    0.000    0.008    0.000 invariants.py:211(<genexpr>)
+        1    0.008    0.008    1.250    1.250 diagnostics.py:60(validate_stream)
+
+
+FIX-P052-01 post-fix cProfile
+2026-12-19T23:43:17.794177+00:00
+Same preloaded stream size, seed, and profiling invocation as baseline
+         625842 function calls (625841 primitive calls) in 0.564 seconds
+
+   Ordered by: cumulative time
+   List reduced from 53 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.006    0.006    0.728    0.728 diagnostics.py:64(validate_stream)
+        1    0.120    0.120    0.316    0.316 ledger.py:87(replay)
+        1    0.055    0.055    0.236    0.236 diagnostics.py:17(_snapshot_details)
+        1    0.047    0.047    0.140    0.140 invariants.py:162(_evaluate_invariants)
+    20002    0.061    0.000    0.140    0.000 main.py:270(__init__)
+    20002    0.079    0.000    0.079    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+        1    0.024    0.024    0.053    0.053 invariants.py:85(control_entries)
+   211436    0.049    0.000    0.049    0.000 {built-in method builtins.isinstance}
+    14287    0.016    0.000    0.026    0.000 invariants.py:105(position_strings)
+        1    0.016    0.016    0.026    0.026 invariants.py:65(identity_error)
+    28570    0.014    0.000    0.022    0.000 ledger.py:101(add_quantity)
+    88579    0.015    0.000    0.015    0.000 {method 'append' of 'list' objects}
+    14287    0.007    0.000    0.012    0.000 {built-in method builtins.any}
+    57141    0.012    0.000    0.012    0.000 {method 'get' of 'dict' objects}
+    28570    0.008    0.000    0.008    0.000 {method 'add' of 'decimal.Context' objects}
+    14286    0.007    0.000    0.007    0.000 {built-in method builtins.format}
+    28571    0.005    0.000    0.005    0.000 invariants.py:222(<genexpr>)
+    20000    0.005    0.000    0.005    0.000 {method 'add' of 'set' objects}
+    14286    0.004    0.000    0.004    0.000 {method 'copy' of 'dict' objects}
+    17142    0.004    0.000    0.004    0.000 {method 'setdefault' of 'dict' objects}
+    14287    0.003    0.000    0.003    0.000 {method 'values' of 'dict' objects}
+    20008    0.003    0.000    0.003    0.000 {built-in method builtins.getattr}
+    14292    0.003    0.000    0.003    0.000 {method 'items' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 {method 'clear' of 'list' objects}
+        4    0.000    0.000    0.000    0.000 ledger.py:107(trade_amounts)
+
+
+         625842 function calls (625841 primitive calls) in 0.564 seconds
+
+   Ordered by: internal time
+   List reduced from 53 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.120    0.120    0.316    0.316 ledger.py:87(replay)
+    20002    0.079    0.000    0.079    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+    20002    0.061    0.000    0.140    0.000 main.py:270(__init__)
+        1    0.055    0.055    0.236    0.236 diagnostics.py:17(_snapshot_details)
+   211436    0.049    0.000    0.049    0.000 {built-in method builtins.isinstance}
+        1    0.047    0.047    0.140    0.140 invariants.py:162(_evaluate_invariants)
+        1    0.024    0.024    0.053    0.053 invariants.py:85(control_entries)
+    14287    0.016    0.000    0.026    0.000 invariants.py:105(position_strings)
+        1    0.016    0.016    0.026    0.026 invariants.py:65(identity_error)
+    88579    0.015    0.000    0.015    0.000 {method 'append' of 'list' objects}
+    28570    0.014    0.000    0.022    0.000 ledger.py:101(add_quantity)
+    57141    0.012    0.000    0.012    0.000 {method 'get' of 'dict' objects}
+    28570    0.008    0.000    0.008    0.000 {method 'add' of 'decimal.Context' objects}
+    14286    0.007    0.000    0.007    0.000 {built-in method builtins.format}
+    14287    0.007    0.000    0.012    0.000 {built-in method builtins.any}
+        1    0.006    0.006    0.728    0.728 diagnostics.py:64(validate_stream)
+    28571    0.005    0.000    0.005    0.000 invariants.py:222(<genexpr>)
+    20000    0.005    0.000    0.005    0.000 {method 'add' of 'set' objects}
+    14286    0.004    0.000    0.004    0.000 {method 'copy' of 'dict' objects}
+    17142    0.004    0.000    0.004    0.000 {method 'setdefault' of 'dict' objects}

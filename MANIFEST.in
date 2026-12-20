@@ -1,0 +1,8 @@
+include .streamlit/config.toml requirements.lock
+include release/README.md
+recursive-include docs *.md
+recursive-include examples *.py *.json
+recursive-include schemas *.json
+recursive-include scripts *.py
+recursive-include tests *.py *.md
+recursive-include src/cashinvariant/fixtures *.json

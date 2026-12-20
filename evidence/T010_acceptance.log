@@ -1,0 +1,47 @@
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report out/CI-G.json
+FAIL (5 events)
+exit=1 (expected 1)
+{"event_count":5,"first_state_mismatch":{"causal_event_ids":["e4"],"currency":"USD","delta_minor":22502250,"event_id":"e5","expected_cash_minor":-2150,"observed_cash_minor":22500100,"seq":5,"source_kind":"engine_reported"},"first_violation":{"code":"CASH_LIMIT_BREACH","currency":"USD","event_id":"e4","expected_cash_minor":-2150,"invariant_id":"INV-06","related_event_ids":["e1","e2","e4"],"seq":4},"input_sha256":"28e012be06d6addf06e48204d31c54e1ab0cde23ad1724a67341322db2ad0e70","schema":"cashinvariant.report/v1","status":"FAIL"}
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report out/CI-A.json
+PASS (3 events)
+exit=0 (expected 0)
+{"event_count":3,"input_sha256":"c11f3f0593f375cfccb1f3e4bba0f2aeef1befacf2793ad6e0fbda70df61e441","schema":"cashinvariant.report/v1","status":"PASS"}
+
+$ .venv/bin/python -m pytest -v tests/test_cli.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_cli.py::test_cli_exit_and_report[CI-A-valid-buy-PASS-0-None] PASSED [ 16%]
+tests/test_cli.py::test_cli_exit_and_report[CI-G-cash-update-dropped-FAIL-1-None] PASSED [ 33%]
+tests/test_cli.py::test_cli_exit_and_report[CI-M-duplicate-event-id-INVALID_INPUT-2-DUPLICATE_EVENT_ID] PASSED [ 50%]
+tests/test_cli.py::test_cli_exit_and_report[CI-L-missing-snapshot-INCOMPLETE-3-SNAPSHOT_COVERAGE_GAP] PASSED [ 66%]
+tests/test_cli.py::test_cli_missing_file PASSED                          [ 83%]
+tests/test_cli.py::test_cli_cannot_write_report_to_directory PASSED      [100%]
+
+============================== 6 passed in 4.05s ===============================
+
+$ .venv/bin/cashinvariant --help
+usage: cashinvariant [-h] {audit} ...
+
+CashInvariant: independent cash-position conservation validator for trading
+simulation accounts.
+
+positional arguments:
+  {audit}
+    audit     Audit a cashinvariant.events/v1 JSON event stream.
+
+options:
+  -h, --help  show this help message and exit
+exit=0
+$ .venv/bin/python -m pytest -q
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+......................                                                   [100%]
+166 passed in 18.49s
+exit=0

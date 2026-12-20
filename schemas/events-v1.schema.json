@@ -1,0 +1,550 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AccountHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "account_id": {
+          "minLength": 1,
+          "title": "Account Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "CASH_LONG_ONLY",
+          "title": "Mode",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$(?![\\s\\S])",
+          "title": "Currency",
+          "type": "string"
+        },
+        "currency_exponent": {
+          "maximum": 18,
+          "minimum": 0,
+          "title": "Currency Exponent",
+          "type": "integer"
+        },
+        "rounding": {
+          "enum": [
+            "ROUND_HALF_EVEN",
+            "ROUND_HALF_UP"
+          ],
+          "title": "Rounding",
+          "type": "string"
+        },
+        "opening_cash_minor": {
+          "title": "Opening Cash Minor",
+          "type": "integer"
+        },
+        "opening_positions": {
+          "additionalProperties": {
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+            "type": "string"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Opening Positions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "account_id",
+        "mode",
+        "currency",
+        "currency_exponent",
+        "rounding",
+        "opening_cash_minor",
+        "opening_positions"
+      ],
+      "title": "AccountHeader",
+      "type": "object"
+    },
+    "AccountSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "ACCOUNT_SNAPSHOT",
+          "title": "Type",
+          "type": "string"
+        },
+        "cash_minor": {
+          "title": "Cash Minor",
+          "type": "integer"
+        },
+        "positions": {
+          "additionalProperties": {
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+            "type": "string"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Positions",
+          "type": "object"
+        },
+        "source_kind": {
+          "enum": [
+            "engine_reported",
+            "engine_calculated",
+            "exporter_normalized"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "fees_total_minor": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fees Total Minor"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "type",
+        "cash_minor",
+        "positions",
+        "source_kind"
+      ],
+      "title": "AccountSnapshot",
+      "type": "object"
+    },
+    "CashAdjustment": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "DEPOSIT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "amount_minor": {
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "WITHDRAWAL"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "amount_minor": {
+                "exclusiveMaximum": 0
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "CASH_ADJUSTMENT",
+          "title": "Type",
+          "type": "string"
+        },
+        "adjustment_id": {
+          "minLength": 1,
+          "title": "Adjustment Id",
+          "type": "string"
+        },
+        "amount_minor": {
+          "title": "Amount Minor",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "DEPOSIT",
+            "WITHDRAWAL",
+            "OTHER"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "type",
+        "adjustment_id",
+        "amount_minor",
+        "kind"
+      ],
+      "title": "CashAdjustment",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "snapshot_policy": {
+          "enum": [
+            "after_each_financial_event",
+            "end_of_stream",
+            "none"
+          ],
+          "title": "Snapshot Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "complete",
+        "snapshot_policy"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "Fee": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "FEE",
+          "title": "Type",
+          "type": "string"
+        },
+        "fee_id": {
+          "minLength": 1,
+          "title": "Fee Id",
+          "type": "string"
+        },
+        "fill_id": {
+          "minLength": 1,
+          "title": "Fill Id",
+          "type": "string"
+        },
+        "amount_minor": {
+          "title": "Amount Minor",
+          "type": "integer"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$(?![\\s\\S])",
+          "title": "Currency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "type",
+        "fee_id",
+        "fill_id",
+        "amount_minor",
+        "currency"
+      ],
+      "title": "Fee",
+      "type": "object"
+    },
+    "Fill": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "order_id": {
+          "minLength": 1,
+          "title": "Order Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "FILL",
+          "title": "Type",
+          "type": "string"
+        },
+        "fill_id": {
+          "minLength": 1,
+          "title": "Fill Id",
+          "type": "string"
+        },
+        "qty": {
+          "pattern": "^(?=[0-9.]*[1-9])[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+          "title": "Qty",
+          "type": "string"
+        },
+        "price": {
+          "pattern": "^[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+          "title": "Price",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "order_id",
+        "type",
+        "fill_id",
+        "qty",
+        "price"
+      ],
+      "title": "Fill",
+      "type": "object"
+    },
+    "OrderAccepted": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "order_id": {
+          "minLength": 1,
+          "title": "Order Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "ORDER_ACCEPTED",
+          "title": "Type",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "BUY",
+            "SELL"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "instrument": {
+          "minLength": 1,
+          "title": "Instrument",
+          "type": "string"
+        },
+        "qty": {
+          "pattern": "^(?=[0-9.]*[1-9])[0-9]+(?:\\.[0-9]+)?$(?![\\s\\S])",
+          "title": "Qty",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "order_id",
+        "type",
+        "side",
+        "instrument",
+        "qty"
+      ],
+      "title": "OrderAccepted",
+      "type": "object"
+    },
+    "OrderCancelled": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "order_id": {
+          "minLength": 1,
+          "title": "Order Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "ORDER_CANCELLED",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "order_id",
+        "type"
+      ],
+      "title": "OrderCancelled",
+      "type": "object"
+    },
+    "OrderExpired": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "order_id": {
+          "minLength": 1,
+          "title": "Order Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "ORDER_EXPIRED",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "order_id",
+        "type"
+      ],
+      "title": "OrderExpired",
+      "type": "object"
+    },
+    "OrderRejected": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "order_id": {
+          "minLength": 1,
+          "title": "Order Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "ORDER_REJECTED",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "order_id",
+        "type"
+      ],
+      "title": "OrderRejected",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "cashinvariant.events/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "account": {
+      "$ref": "#/$defs/AccountHeader"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "events": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "ACCOUNT_SNAPSHOT": "#/$defs/AccountSnapshot",
+            "CASH_ADJUSTMENT": "#/$defs/CashAdjustment",
+            "FEE": "#/$defs/Fee",
+            "FILL": "#/$defs/Fill",
+            "ORDER_ACCEPTED": "#/$defs/OrderAccepted",
+            "ORDER_CANCELLED": "#/$defs/OrderCancelled",
+            "ORDER_EXPIRED": "#/$defs/OrderExpired",
+            "ORDER_REJECTED": "#/$defs/OrderRejected"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/OrderAccepted"
+          },
+          {
+            "$ref": "#/$defs/OrderRejected"
+          },
+          {
+            "$ref": "#/$defs/OrderCancelled"
+          },
+          {
+            "$ref": "#/$defs/OrderExpired"
+          },
+          {
+            "$ref": "#/$defs/Fill"
+          },
+          {
+            "$ref": "#/$defs/Fee"
+          },
+          {
+            "$ref": "#/$defs/CashAdjustment"
+          },
+          {
+            "$ref": "#/$defs/AccountSnapshot"
+          }
+        ]
+      },
+      "title": "Events",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "account",
+    "coverage",
+    "events"
+  ],
+  "title": "EventStream",
+  "type": "object"
+}

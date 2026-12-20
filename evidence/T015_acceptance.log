@@ -1,0 +1,514 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+The /tmp/ci-venv path points to a fresh workspace-backed directory because the /tmp tmpfs is smaller than the installed environment.
+Pip and build isolation use the local cache of pinned package-index wheels.
+
+start=2026-12-19T23:37:47Z
+$ mkdir .staging/t015-runtime
+exit=0 expected_exit=0
+end=2026-12-19T23:37:47Z
+
+start=2026-12-19T23:37:47Z
+$ ln -sT /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source/.staging/t015-runtime /tmp/ci-venv
+exit=0 expected_exit=0
+end=2026-12-19T23:37:47Z
+
+start=2026-12-19T23:37:47Z
+$ python3 -m venv /tmp/ci-venv
+Error: Unable to create directory '/tmp/ci-venv'
+exit=1 expected_exit=0
+end=2026-12-19T23:37:47Z
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+The fresh /tmp/ci-venv venv stores its site-packages on the workspace disk because the /tmp tmpfs is smaller than the installed environment.
+Pip and build isolation use the local cache of pinned package-index wheels.
+
+start=2026-12-19T23:38:02Z
+$ python3 -m venv /tmp/ci-venv
+exit=0 expected_exit=0
+end=2026-12-19T23:38:07Z
+
+start=2026-12-19T23:38:07Z
+$ mv /tmp/ci-venv/lib/python3.12/site-packages .staging/t015-runtime/site-packages
+exit=0 expected_exit=0
+end=2026-12-19T23:38:07Z
+
+start=2026-12-19T23:38:07Z
+$ ln -sT /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source/.staging/t015-runtime/site-packages /tmp/ci-venv/lib/python3.12/site-packages
+exit=0 expected_exit=0
+end=2026-12-19T23:38:07Z
+
+start=2026-12-19T23:38:07Z
+$ /tmp/ci-venv/bin/python -m pip install .
+Looking in links: /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source/.staging/t013-wheels
+Processing /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing ./.staging/t013-wheels/pydantic-2.14.4-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/streamlit-1.68.0-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/plotly-6.9.0-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/narwhals-2.31.0-py3-none-any.whl (from plotly<7,>=6->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/packaging-26.4-py3-none-any.whl (from plotly<7,>=6->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/annotated_types-0.8.0-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/typing_extensions-4.16.0-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/typing_inspection-0.4.5-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/altair-6.4.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/click-8.5.1-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+INFO: pip is looking at multiple versions of streamlit to determine which version is compatible with other requirements. This could take a while.
+ERROR: Cannot install cashinvariant because these package versions have conflicting dependencies.
+
+The conflict is caused by:
+    streamlit 1.68.0 depends on pydeck<1 and >=0.8.0b4
+    The user requested (constraint) pydeck==0.9.4
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip attempt to solve the dependency conflict
+
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+exit=1 expected_exit=0
+end=2026-12-19T23:38:11Z
+
+Corrected cached wheel filenames for distributions carrying both Python 2 and Python 3 wheel tags. The environment contains no installed project dependencies.
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+The fresh /tmp/ci-venv venv stores its site-packages on the workspace disk because the /tmp tmpfs is smaller than the installed environment.
+Pip and build isolation use the local cache of pinned package-index wheels.
+
+start=2026-12-19T23:38:29Z
+$ /tmp/ci-venv/bin/python -m pip freeze
+exit=0 expected_exit=0
+end=2026-12-19T23:38:29Z
+
+start=2026-12-19T23:38:30Z
+$ /tmp/ci-venv/bin/python -m pip install .
+Looking in links: /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source/.staging/t013-wheels
+Processing /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing ./.staging/t013-wheels/pydantic-2.14.4-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/streamlit-1.68.0-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/plotly-6.9.0-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/narwhals-2.31.0-py3-none-any.whl (from plotly<7,>=6->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/packaging-26.4-py3-none-any.whl (from plotly<7,>=6->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/annotated_types-0.8.0-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/typing_extensions-4.16.0-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/typing_inspection-0.4.5-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/altair-6.4.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/click-8.5.1-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pydeck-0.9.4-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/requests-2.34.2-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/starlette-1.11.2-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/uvicorn-0.58.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/anyio-4.16.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/python_multipart-0.0.37-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/websockets-17.4-cp312-cp312-manylinux_2_5_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/itsdangerous-2.2.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/jinja2-3.1.6-py3-none-any.whl (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/jsonschema-4.26.0-py3-none-any.whl (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/idna-3.22-py3-none-any.whl (from anyio<5,>=4.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/python_dateutil-4.0.0-py3-none-any.whl (from pandas<4,>=1.5.3->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/charset_normalizer-3.5.3-cp312-cp312-manylinux_2_5_x86_64.whl (from requests<3,>=2.27->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/urllib3-2.8.1-py3-none-any.whl (from requests<3,>=2.27->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/certifi-2026.11.20-py3-none-any.whl (from requests<3,>=2.27->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/h11-0.16.0-py3-none-any.whl (from uvicorn<1,>=0.30.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/markupsafe-3.0.4-cp312-cp312-manylinux_2_17_x86_64.whl (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/attrs-26.1.0-py3-none-any.whl (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/jsonschema_specifications-2025.9.1-py3-none-any.whl (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/referencing-0.37.0-py3-none-any.whl (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.whl (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/tzdata-2026.6-py3-none-any.whl (from python-dateutil>=2.9.0->pandas<4,>=1.5.3->streamlit<2,>=1->cashinvariant==1.0.0)
+Building wheels for collected packages: cashinvariant
+  WARNING: Building wheel for cashinvariant failed: [Errno 30] Read-only file system: '/home/hatch/.cache/pip/wheels/a2'
+Failed to build cashinvariant
+ERROR: Could not build wheels for cashinvariant, which is required to install pyproject.toml-based projects
+exit=1 expected_exit=0
+end=2026-12-19T23:38:34Z
+
+The default pip cache is read-only in the command sandbox. Wheel builds now use the writable temporary directory with pip caching disabled.
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+The fresh /tmp/ci-venv venv stores its site-packages on the workspace disk because the /tmp tmpfs is smaller than the installed environment.
+Pip and build isolation use the local cache of pinned package-index wheels.
+
+start=2026-12-19T23:38:47Z
+$ /tmp/ci-venv/bin/python -m pip freeze
+exit=0 expected_exit=0
+end=2026-12-19T23:38:47Z
+
+start=2026-12-19T23:38:47Z
+$ /tmp/ci-venv/bin/python -m pip install .
+Looking in links: /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source/.staging/t013-wheels
+Processing /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing ./.staging/t013-wheels/pydantic-2.14.4-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/streamlit-1.68.0-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/plotly-6.9.0-py3-none-any.whl (from cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/narwhals-2.31.0-py3-none-any.whl (from plotly<7,>=6->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/packaging-26.4-py3-none-any.whl (from plotly<7,>=6->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/annotated_types-0.8.0-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/typing_extensions-4.16.0-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/typing_inspection-0.4.5-py3-none-any.whl (from pydantic<3,>=2->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/altair-6.4.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/click-8.5.1-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pydeck-0.9.4-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/requests-2.34.2-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/starlette-1.11.2-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/uvicorn-0.58.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/anyio-4.16.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/python_multipart-0.0.37-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/websockets-17.4-cp312-cp312-manylinux_2_5_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/itsdangerous-2.2.0-py3-none-any.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl (from streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/jinja2-3.1.6-py3-none-any.whl (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/jsonschema-4.26.0-py3-none-any.whl (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/idna-3.22-py3-none-any.whl (from anyio<5,>=4.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/python_dateutil-4.0.0-py3-none-any.whl (from pandas<4,>=1.5.3->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/charset_normalizer-3.5.3-cp312-cp312-manylinux_2_5_x86_64.whl (from requests<3,>=2.27->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/urllib3-2.8.1-py3-none-any.whl (from requests<3,>=2.27->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/certifi-2026.11.20-py3-none-any.whl (from requests<3,>=2.27->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/h11-0.16.0-py3-none-any.whl (from uvicorn<1,>=0.30.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/markupsafe-3.0.4-cp312-cp312-manylinux_2_17_x86_64.whl (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/attrs-26.1.0-py3-none-any.whl (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/jsonschema_specifications-2025.9.1-py3-none-any.whl (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/referencing-0.37.0-py3-none-any.whl (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.whl (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1->cashinvariant==1.0.0)
+Processing ./.staging/t013-wheels/tzdata-2026.6-py3-none-any.whl (from python-dateutil>=2.9.0->pandas<4,>=1.5.3->streamlit<2,>=1->cashinvariant==1.0.0)
+Building wheels for collected packages: cashinvariant
+  Building wheel for cashinvariant (pyproject.toml): started
+  Building wheel for cashinvariant (pyproject.toml): finished with status 'done'
+  Created wheel for cashinvariant: filename=cashinvariant-1.0.0-py3-none-any.whl size=26452 sha256=44cfedf3ecb9950e5966cbb4e5f45227f5ddd8f85d2c7cf6546c90cb2680e439
+  Stored in directory: /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/pip-tmp/pip-ephem-wheel-cache-4n1f5zi1/wheels/a2/1e/e1/eb994df1012c068de584ddab507945a49d74f2a8fa4fac0d12
+Successfully built cashinvariant
+Installing collected packages: websockets, watchdog, urllib3, tzdata, typing-extensions, rpds-py, python-multipart, pyarrow, protobuf, pillow, packaging, numpy, narwhals, MarkupSafe, itsdangerous, idna, h11, click, charset_normalizer, certifi, attrs, annotated-types, uvicorn, typing-inspection, requests, referencing, python-dateutil, pydantic-core, plotly, jinja2, anyio, starlette, pydeck, pydantic, pandas, jsonschema-specifications, jsonschema, altair, streamlit, cashinvariant
+Successfully installed MarkupSafe-3.0.4 altair-6.4.0 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 cashinvariant-1.0.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 h11-0.16.0 idna-3.22 itsdangerous-2.2.0 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 narwhals-2.31.0 numpy-2.5.5 packaging-26.4 pandas-3.1.2 pillow-13.0.0 plotly-6.9.0 protobuf-7.37.1 pyarrow-26.0.1 pydantic-2.14.4 pydantic-core-2.50.5 pydeck-0.9.4 python-dateutil-4.0.0 python-multipart-0.0.37 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 starlette-1.11.2 streamlit-1.68.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 uvicorn-0.58.0 watchdog-7.1.1 websockets-17.4
+exit=0 expected_exit=0
+end=2026-12-19T23:39:24Z
+
+start=2026-12-19T23:39:24Z
+$ /tmp/ci-venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report out/T015/CI-A.json
+PASS (3 events)
+exit=0 expected_exit=0
+end=2026-12-19T23:39:25Z
+
+start=2026-12-19T23:39:25Z
+$ /tmp/ci-venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report out/T015/CI-G.json --html out/T015/CI-G.html
+FAIL (5 events)
+exit=1 expected_exit=1
+end=2026-12-19T23:39:25Z
+
+start=2026-12-19T23:39:25Z
+$ /tmp/ci-venv/bin/python -c $'\nimport json\nfrom importlib.metadata import version\nfrom pathlib import Path\nfrom cashinvariant import __version__\nroot = Path("out/T015")\npass_report = json.loads((root / "CI-A.json").read_bytes())\nfail_report = json.loads((root / "CI-G.json").read_bytes())\nassert pass_report["status"] == "PASS"\nassert pass_report["event_count"] == 3\nassert fail_report["status"] == "FAIL"\nassert fail_report["event_count"] == 5\nassert fail_report["first_violation"]["seq"] == 4\nassert fail_report["first_state_mismatch"]["seq"] == 5\nassert (root / "CI-G.html").is_file()\nassert version("cashinvariant") == __version__ == "1.0.0"\nprint("CLI report statuses, event counts, witness sequences, HTML and installed version verified.")\n'
+CLI report statuses, event counts, witness sequences, HTML and installed version verified.
+exit=0 expected_exit=0
+end=2026-12-19T23:39:26Z
+
+start=2026-12-19T23:39:26Z
+$ /tmp/ci-venv/bin/python -m pip check
+No broken requirements found.
+exit=0 expected_exit=0
+end=2026-12-19T23:39:26Z
+
+start=2026-12-19T23:39:26Z
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python .staging/verify-t015-lock.py
+$ python -m pip freeze (filtered to direct dependencies)
+pydantic==2.14.4 (MIT)
+streamlit==1.68.0 (Apache-2.0)
+plotly==6.9.0 (MIT)
+pytest==9.2.0 (MIT)
+hypothesis==6.177.1 (MPL-2.0)
+build==1.6.1 (MIT)
+6/6 direct dependencies match requirements.lock.
+exit=0 expected_exit=0
+end=2026-12-19T23:39:28Z
+
+start=2026-12-19T23:39:28Z
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m build
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for sdist...
+running egg_info
+writing src/cashinvariant.egg-info/PKG-INFO
+writing dependency_links to src/cashinvariant.egg-info/dependency_links.txt
+writing entry points to src/cashinvariant.egg-info/entry_points.txt
+writing requirements to src/cashinvariant.egg-info/requires.txt
+writing top-level names to src/cashinvariant.egg-info/top_level.txt
+reading manifest file 'src/cashinvariant.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+adding license file 'THIRD_PARTY_NOTICES.md'
+writing manifest file 'src/cashinvariant.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building sdist...
+running sdist
+running egg_info
+writing src/cashinvariant.egg-info/PKG-INFO
+writing dependency_links to src/cashinvariant.egg-info/dependency_links.txt
+writing entry points to src/cashinvariant.egg-info/entry_points.txt
+writing requirements to src/cashinvariant.egg-info/requires.txt
+writing top-level names to src/cashinvariant.egg-info/top_level.txt
+reading manifest file 'src/cashinvariant.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+adding license file 'THIRD_PARTY_NOTICES.md'
+writing manifest file 'src/cashinvariant.egg-info/SOURCES.txt'
+running check
+creating cashinvariant-1.0.0
+creating cashinvariant-1.0.0/.streamlit
+creating cashinvariant-1.0.0/docs
+creating cashinvariant-1.0.0/examples
+creating cashinvariant-1.0.0/examples/fixtures
+creating cashinvariant-1.0.0/release
+creating cashinvariant-1.0.0/schemas
+creating cashinvariant-1.0.0/scripts
+creating cashinvariant-1.0.0/src/cashinvariant
+creating cashinvariant-1.0.0/src/cashinvariant.egg-info
+creating cashinvariant-1.0.0/src/cashinvariant/ui
+creating cashinvariant-1.0.0/tests
+creating cashinvariant-1.0.0/tests/e2e
+creating cashinvariant-1.0.0/tests/golden
+creating cashinvariant-1.0.0/tests/mutation
+creating cashinvariant-1.0.0/tests/oracle
+creating cashinvariant-1.0.0/tests/property
+copying files to cashinvariant-1.0.0...
+copying LICENSE -> cashinvariant-1.0.0
+copying MANIFEST.in -> cashinvariant-1.0.0
+copying README.md -> cashinvariant-1.0.0
+copying THIRD_PARTY_NOTICES.md -> cashinvariant-1.0.0
+copying pyproject.toml -> cashinvariant-1.0.0
+copying requirements.lock -> cashinvariant-1.0.0
+copying .streamlit/config.toml -> cashinvariant-1.0.0/.streamlit
+copying docs/LIMITATIONS.md -> cashinvariant-1.0.0/docs
+copying docs/SCHEMA.md -> cashinvariant-1.0.0/docs
+copying examples/emit_synthetic_rl_env.py -> cashinvariant-1.0.0/examples
+copying examples/fixtures/CI-A-valid-buy.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-B-partial-fills.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-C-buy-then-sell.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-D-deposit-withdraw.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-E-rejected-order.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-F-partial-then-cancel.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-G-cash-update-dropped.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-H-fee-overdraft.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-I-overfill.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-J-oversell.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-K-duplicate-fee.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-L-missing-snapshot.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-M-duplicate-event-id.json -> cashinvariant-1.0.0/examples/fixtures
+copying examples/fixtures/CI-N-unknown-event-type.json -> cashinvariant-1.0.0/examples/fixtures
+copying release/README.md -> cashinvariant-1.0.0/release
+copying schemas/events-v1.schema.json -> cashinvariant-1.0.0/schemas
+copying schemas/report-v1.schema.json -> cashinvariant-1.0.0/schemas
+copying scripts/generate_fixtures.py -> cashinvariant-1.0.0/scripts
+copying src/cashinvariant/__init__.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/__main__.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/cli.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/diagnostics.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/export.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/invariants.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/io.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/ledger.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/report.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant/schema.py -> cashinvariant-1.0.0/src/cashinvariant
+copying src/cashinvariant.egg-info/PKG-INFO -> cashinvariant-1.0.0/src/cashinvariant.egg-info
+copying src/cashinvariant.egg-info/SOURCES.txt -> cashinvariant-1.0.0/src/cashinvariant.egg-info
+copying src/cashinvariant.egg-info/dependency_links.txt -> cashinvariant-1.0.0/src/cashinvariant.egg-info
+copying src/cashinvariant.egg-info/entry_points.txt -> cashinvariant-1.0.0/src/cashinvariant.egg-info
+copying src/cashinvariant.egg-info/requires.txt -> cashinvariant-1.0.0/src/cashinvariant.egg-info
+copying src/cashinvariant.egg-info/top_level.txt -> cashinvariant-1.0.0/src/cashinvariant.egg-info
+copying src/cashinvariant/ui/__init__.py -> cashinvariant-1.0.0/src/cashinvariant/ui
+copying src/cashinvariant/ui/app.py -> cashinvariant-1.0.0/src/cashinvariant/ui
+copying src/cashinvariant/ui/charts.py -> cashinvariant-1.0.0/src/cashinvariant/ui
+copying src/cashinvariant/ui/components.py -> cashinvariant-1.0.0/src/cashinvariant/ui
+copying tests/test_cli.py -> cashinvariant-1.0.0/tests
+copying tests/test_diagnostics.py -> cashinvariant-1.0.0/tests
+copying tests/test_export.py -> cashinvariant-1.0.0/tests
+copying tests/test_invariants.py -> cashinvariant-1.0.0/tests
+copying tests/test_io.py -> cashinvariant-1.0.0/tests
+copying tests/test_ledger.py -> cashinvariant-1.0.0/tests
+copying tests/test_oracle_contract.py -> cashinvariant-1.0.0/tests
+copying tests/test_schema.py -> cashinvariant-1.0.0/tests
+copying tests/e2e/test_ui_smoke.py -> cashinvariant-1.0.0/tests/e2e
+copying tests/golden/test_fixtures.py -> cashinvariant-1.0.0/tests/golden
+copying tests/mutation/README.md -> cashinvariant-1.0.0/tests/mutation
+copying tests/mutation/__init__.py -> cashinvariant-1.0.0/tests/mutation
+copying tests/mutation/test_defect_detection.py -> cashinvariant-1.0.0/tests/mutation
+copying tests/oracle/reference_ledger.py -> cashinvariant-1.0.0/tests/oracle
+copying tests/property/__init__.py -> cashinvariant-1.0.0/tests/property
+copying tests/property/test_oracle_parity.py -> cashinvariant-1.0.0/tests/property
+Writing cashinvariant-1.0.0/setup.cfg
+Creating tar archive
+removing 'cashinvariant-1.0.0' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for wheel...
+running egg_info
+writing src/cashinvariant.egg-info/PKG-INFO
+writing dependency_links to src/cashinvariant.egg-info/dependency_links.txt
+writing entry points to src/cashinvariant.egg-info/entry_points.txt
+writing requirements to src/cashinvariant.egg-info/requires.txt
+writing top-level names to src/cashinvariant.egg-info/top_level.txt
+reading manifest file 'src/cashinvariant.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+adding license file 'THIRD_PARTY_NOTICES.md'
+writing manifest file 'src/cashinvariant.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/cashinvariant
+copying src/cashinvariant/__init__.py -> build/lib/cashinvariant
+copying src/cashinvariant/__main__.py -> build/lib/cashinvariant
+copying src/cashinvariant/cli.py -> build/lib/cashinvariant
+copying src/cashinvariant/diagnostics.py -> build/lib/cashinvariant
+copying src/cashinvariant/export.py -> build/lib/cashinvariant
+copying src/cashinvariant/invariants.py -> build/lib/cashinvariant
+copying src/cashinvariant/io.py -> build/lib/cashinvariant
+copying src/cashinvariant/ledger.py -> build/lib/cashinvariant
+copying src/cashinvariant/report.py -> build/lib/cashinvariant
+copying src/cashinvariant/schema.py -> build/lib/cashinvariant
+creating build/lib/cashinvariant/ui
+copying src/cashinvariant/ui/__init__.py -> build/lib/cashinvariant/ui
+copying src/cashinvariant/ui/app.py -> build/lib/cashinvariant/ui
+copying src/cashinvariant/ui/charts.py -> build/lib/cashinvariant/ui
+copying src/cashinvariant/ui/components.py -> build/lib/cashinvariant/ui
+running egg_info
+writing src/cashinvariant.egg-info/PKG-INFO
+writing dependency_links to src/cashinvariant.egg-info/dependency_links.txt
+writing entry points to src/cashinvariant.egg-info/entry_points.txt
+writing requirements to src/cashinvariant.egg-info/requires.txt
+writing top-level names to src/cashinvariant.egg-info/top_level.txt
+reading manifest file 'src/cashinvariant.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+adding license file 'THIRD_PARTY_NOTICES.md'
+writing manifest file 'src/cashinvariant.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/cashinvariant
+copying build/lib/cashinvariant/__init__.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/__main__.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/cli.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/diagnostics.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/export.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/invariants.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/io.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/ledger.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/report.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+copying build/lib/cashinvariant/schema.py -> build/bdist.linux-x86_64/wheel/./cashinvariant
+creating build/bdist.linux-x86_64/wheel/cashinvariant/ui
+copying build/lib/cashinvariant/ui/__init__.py -> build/bdist.linux-x86_64/wheel/./cashinvariant/ui
+copying build/lib/cashinvariant/ui/app.py -> build/bdist.linux-x86_64/wheel/./cashinvariant/ui
+copying build/lib/cashinvariant/ui/charts.py -> build/bdist.linux-x86_64/wheel/./cashinvariant/ui
+copying build/lib/cashinvariant/ui/components.py -> build/bdist.linux-x86_64/wheel/./cashinvariant/ui
+running install_egg_info
+Copying src/cashinvariant.egg-info to build/bdist.linux-x86_64/wheel/./cashinvariant-1.0.0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/cashinvariant-1.0.0.dist-info/WHEEL
+creating '/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source/dist/.tmp-6c1oqz6u/cashinvariant-1.0.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'cashinvariant/__init__.py'
+adding 'cashinvariant/__main__.py'
+adding 'cashinvariant/cli.py'
+adding 'cashinvariant/diagnostics.py'
+adding 'cashinvariant/export.py'
+adding 'cashinvariant/invariants.py'
+adding 'cashinvariant/io.py'
+adding 'cashinvariant/ledger.py'
+adding 'cashinvariant/report.py'
+adding 'cashinvariant/schema.py'
+adding 'cashinvariant/ui/__init__.py'
+adding 'cashinvariant/ui/app.py'
+adding 'cashinvariant/ui/charts.py'
+adding 'cashinvariant/ui/components.py'
+adding 'cashinvariant-1.0.0.dist-info/licenses/LICENSE'
+adding 'cashinvariant-1.0.0.dist-info/licenses/THIRD_PARTY_NOTICES.md'
+adding 'cashinvariant-1.0.0.dist-info/METADATA'
+adding 'cashinvariant-1.0.0.dist-info/WHEEL'
+adding 'cashinvariant-1.0.0.dist-info/entry_points.txt'
+adding 'cashinvariant-1.0.0.dist-info/top_level.txt'
+adding 'cashinvariant-1.0.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built cashinvariant-1.0.0.tar.gz and cashinvariant-1.0.0-py3-none-any.whl
+exit=0 expected_exit=0
+end=2026-12-19T23:39:34Z
+
+start=2026-12-19T23:39:34Z
+$ wc -c dist/cashinvariant-1.0.0-py3-none-any.whl dist/cashinvariant-1.0.0.tar.gz
+26452 dist/cashinvariant-1.0.0-py3-none-any.whl
+49573 dist/cashinvariant-1.0.0.tar.gz
+76025 total
+exit=0 expected_exit=0
+end=2026-12-19T23:39:34Z
+
+start=2026-12-19T23:39:34Z
+$ sha256sum dist/cashinvariant-1.0.0-py3-none-any.whl dist/cashinvariant-1.0.0.tar.gz
+99e774111c03d607be16b47075b10241e1c08f3970a1900dc6b42850533f2f0e  dist/cashinvariant-1.0.0-py3-none-any.whl
+1e571b1212e2f164563294b96d47cbacd2068c4abb7ed31e79771a72eca26d73  dist/cashinvariant-1.0.0.tar.gz
+exit=0 expected_exit=0
+end=2026-12-19T23:39:34Z
+
+start=2026-12-19T23:39:34Z
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python .staging/verify-t015-artifacts.py
+Wheel metadata, license files and sdist quickstart assets verified.
+exit=0 expected_exit=0
+end=2026-12-19T23:39:34Z
+
+start=2026-12-19T23:39:34Z
+$ env PYTHONPATH=/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t015-source/src /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q
+........................................................................ [ 40%]
+........................................................................ [ 80%]
+....................................                                     [100%]
+180 passed in 20.13s
+exit=0 expected_exit=0
+end=2026-12-19T23:39:56Z
+
+T015 acceptance PASS
+
+The acceptance source was an isolated export of the recorded base commit plus the T015 documentation and packaging files.
+The validated files were copied to dist/ in the working checkout.
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:40:14Z
+$ sha256sum dist/cashinvariant-1.0.0-py3-none-any.whl dist/cashinvariant-1.0.0.tar.gz
+99e774111c03d607be16b47075b10241e1c08f3970a1900dc6b42850533f2f0e  dist/cashinvariant-1.0.0-py3-none-any.whl
+1e571b1212e2f164563294b96d47cbacd2068c4abb7ed31e79771a72eca26d73  dist/cashinvariant-1.0.0.tar.gz
+exit=0
+end=2026-12-19T23:40:14Z

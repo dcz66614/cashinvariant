@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cashinvariant"
+version = "1.0.2"
+description = "Independent cash-position conservation validator for trading simulation accounts"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "CashInvariant contributors" }]
+dependencies = [
+    "pydantic>=2,<3",
+    "streamlit>=1,<2",
+    "plotly>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "hypothesis>=6,<7",
+    "build",
+]
+
+[project.scripts]
+cashinvariant = "cashinvariant.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cashinvariant = ["fixtures/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

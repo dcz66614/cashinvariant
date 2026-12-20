@@ -1,0 +1,94 @@
+FIX-P052-06 acceptance evidence (T014-R2 P2-1, P3-1, P3-2)
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d (T014-R2 review)
+fix_commit=012fdc9 FIX-P052-06: make validate_stream total for oversized programmatic streams
+date=2026-12-20
+
+== Fix summary ==
+P2-1: validate_stream is total for any constructible EventStream.
+- Canonical digest computed over a bounded projection: ints with
+  bit_length > 14000 are replaced by a deterministic
+  {sign, bits, sha256-of-magnitude-bytes} marker before json.dumps, so
+  serialization cannot hit Python's 4300-digit int-to-string limit.
+  Bounded streams digest byte-identically to before (regression test
+  test_canonical_digest_unchanged_for_bounded_streams).
+- Check order in validate_stream is now: digest -> structural
+  (SCHEMA_VALIDATION_ERROR) -> numeric bounds (NUMERIC_RANGE_EXCEEDED)
+  -> identity -> negative-opening -> replay. Oversized magnitudes
+  therefore return a structured INVALID_INPUT/NUMERIC_RANGE_EXCEEDED
+  AuditReport before any path can stringify them; report JSON
+  serialization (serialize_report and model_dump_json) succeeds.
+- structural_reason (invariants.py) rejects values injected past model
+  validation (model_copy(update=...), attribute assignment) that would
+  otherwise raise inside replay/report construction: non-int seq or
+  amount fields, non-decimal or non-finite qty/price strings, position
+  strings outside the DecimalString pattern, unknown source_kind,
+  invalid currency, non-event entries, non-list events.
+- No message interpolates a raw seq or unbounded identifier:
+  seq_label renders seqs beyond 10^30 as "<seq beyond 10^30 (N bits)>",
+  id_label clips identifiers to 64 chars. Applied in identity_error,
+  _coverage_reason, _numeric_range_reason, _replay_range_reason, and
+  the truncated-replay fill message.
+- Precedence consequence (documented in ADR-003 addendum): a stream
+  combining an identity defect with an out-of-bound magnitude now
+  reports NUMERIC_RANGE_EXCEEDED; previously it reported the identity
+  code (or raised ValueError at 4300+ digits). Status/exit unchanged
+  (INVALID_INPUT/2). Loader/CLI behavior unchanged.
+
+P3-1: independent_external_proof now requires an engine_reported
+snapshot at or after the last financial event (covering evidence);
+with no financial events any engine_reported snapshot qualifies.
+Derived covering evidence shows the HTML/UI warning even when an
+earlier snapshot was engine_reported. Documented in ADR-003 addendum
+and docs/SCHEMA.md. Statuses/exit codes/golden outcomes unchanged.
+
+P3-2: accepted as documented disposition (ADR-003 addendum): loader
+and programmatic paths agree on status, exit code, and reason code;
+the loader cannot synthesize an INV-01 witness without fabricating a
+seq/event_id. No code change.
+
+== Oversized-construction probes (programmatic, via schema models) ==
+All return structured reports; serialize_ok means serialize_report()
+output parses as JSON with matching status. No exceptions.
+
+seq=10^5000 (assignment): status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Event e1 has a sequence beyond the supported magnitude 10^30'
+seq=10^5000 (model_copy): status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Event e1 has a sequence beyond the supported magnitude 10^30'
+opening_cash=10^5000: status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Opening cash exceeds the supported magnitude 10^30 minor units'
+opening_cash=-10^5000: status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Opening cash exceeds the supported magnitude 10^30 minor units'
+fill notional ~10^5002 (qty digits): status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Event e2 at seq 2 exceeds the supported magnitude 10^30 minor units'
+fill notional ~10^5002 (price digits): status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Event e2 at seq 2 exceeds the supported magnitude 10^30 minor units'
+dup id @ seq 10^5000 + digest: status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Event e1 has a sequence beyond the supported magnitude 10^30'
+identity_error direct: code=DUPLICATE_EVENT_ID msg='Duplicate event ID at seq <seq beyond 10^30 (16610 bits)>'
+fee amount 10^5000: status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Event e3 at seq 3 exceeds the supported magnitude 10^30 minor units'
+snapshot cash 10^5000: status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Event e1 at seq 1 exceeds the supported magnitude 10^30 minor units'
+adjustment 10^5000: status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='Event e1 at seq 1 exceeds the supported magnitude 10^30 minor units'
+exponent 10^5000 bypass: status=INVALID_INPUT reason=NUMERIC_RANGE_EXCEEDED serialize_ok=True digest=64hex msg='currency_exponent is outside the supported range 0..18'
+price-0 huge qty (5001-digit position): status=PASS serialize_ok=True digest=64hex (position strings are Decimal-formatted, no int stringification; render_html also succeeds)
+
+P3-1 probes:
+derived cover: status=PASS proof=False kinds=['engine_reported', 'engine_calculated'] (warning shown)
+reported cover: status=PASS proof=True kinds=['engine_calculated', 'engine_reported'] (no warning)
+
+Before the fix, the first three constructions raised
+"ValueError: Exceeds the limit (4300 digits) for integer string
+conversion" with no report (reproduced at base 262e2c8).
+
+== Tests ==
+$ .venv/bin/python -m pytest -q
+232 passed in 21.03s (221 at T014-R2 + 11 new FIX-P052-06 tests in
+tests/test_review_fixes.py: huge seq x2, huge opening cash, huge
+notional by qty and by price, huge amount fields, duplicate-at-huge-seq,
+identity message clipping, canonical-digest stability, structural
+corruption battery, mixed-provenance proof x2). Every oversized case
+asserts INVALID_INPUT/NUMERIC_RANGE_EXCEEDED plus successful
+serialize_report and model_dump_json round-trips.
+
+== verify_s0 (perf sanity + full gates) ==
+$ .venv/bin/python scripts/verify_s0.py --seed 20261129
+exit=0 (T013 PASS; evidence/T013_ACCEPTANCE.md refreshed)
+Benchmarking validate_stream (three warmups and ten timed runs per size).
+10,000 events: median 0.299s, P95 0.408s, all reports PASS: True, gate PASS (limit 2s)
+100,000 events: median 4.035s, P95 4.302s, all reports PASS: True, gate PASS (limit 10s)
+Comparable to T014-R2 figures (10k 0.481/0.545s, 100k 4.261/4.839s);
+the added structural scan does not threaten either gate (>2x margin).
+Golden fixtures 14/14, oracle parity 1000/1000, property 2000 cases,
+CLI mapping 4/4, UI E2E 8/8, offline scan clean — all PASS.
