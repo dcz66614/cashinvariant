@@ -1,0 +1,42 @@
+$ .venv/bin/python -m pytest -q tests/property tests/mutation --hypothesis-show-statistics
+Hypothesis settings: derandomize=True, max_examples=1000 per property
+.......                                                                  [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event:
+
+  - during generate phase (6.11 seconds):
+    - Typical runtimes: ~ 1-13 ms, of which ~ 0-3 ms in data generation
+    - 1000 passing, 0 failing, and 83 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed:
+
+  - during generate phase (7.97 seconds):
+    - Typical runtimes: ~ 1-31 ms, of which ~ 0-4 ms in data generation
+    - 1000 passing, 0 failing, and 91 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+7 passed in 14.57s
+exit=0
+
+$ .venv/bin/python -m pytest -v tests/mutation
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collecting ... collected 5 items
+
+tests/mutation/test_defect_detection.py::test_stale_buy_snapshot[dropped-cash-deduction] PASSED [ 20%]
+tests/mutation/test_defect_detection.py::test_stale_buy_snapshot[stale-position] PASSED [ 40%]
+tests/mutation/test_defect_detection.py::test_duplicate_fee PASSED       [ 60%]
+tests/mutation/test_defect_detection.py::test_overfill PASSED            [ 80%]
+tests/mutation/test_defect_detection.py::test_oversell PASSED            [100%]
+
+============================== 5 passed in 0.59s ===============================

@@ -1,0 +1,14 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:33:59Z
+ 23:33:59 up  1:18,  0 user,  load average: 11.08, 8.40, 6.37
+$ .staging/t013-venv/bin/python .staging/retest-t013.py
+OS=Linux-7.0.0-58-generic-x86_64-with-glibc2.39
+Python=3.12.3
+warmups=3
+measured_runs=10
+10,000 events: median 0.998s, P95 2.824s, all reports PASS: True, gate FAIL
+100,000 events: median 5.186s, P95 13.493s, all reports PASS: True, gate FAIL
+ 23:37:29 up  1:22,  0 user,  load average: 2.33, 5.23, 5.53
+exit=1
+end=2026-12-19T23:37:29Z

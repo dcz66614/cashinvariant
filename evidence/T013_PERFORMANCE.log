@@ -1,0 +1,13 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:39+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python scripts/verify_s0.py --seed 20261129
+CPU=AMD EPYC 9D25 126-Core Processor
+OS=Linux-7.0.0-58-generic-x86_64-with-glibc2.39
+Python=3.12.3
+warmups=3
+measured_runs=10
+10,000 events: median 0.299s, P95 0.327s, all reports PASS: True, gate PASS
+100,000 events: median 4.419s, P95 4.816s, all reports PASS: True, gate PASS
+benchmark_exit=0
+end=2026-12-20T01:01:48+00:00

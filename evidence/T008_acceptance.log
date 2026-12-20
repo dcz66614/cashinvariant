@@ -1,0 +1,92 @@
+$ .venv/bin/python scripts/generate_fixtures.py --seed 20261129
+seed=20261129
+c11f3f0593f375cfccb1f3e4bba0f2aeef1befacf2793ad6e0fbda70df61e441  examples/fixtures/CI-A-valid-buy.json
+1ad3f0b18202917e1248518c11e00580bae549276845d576ac3c302ba009a3b4  examples/fixtures/CI-B-partial-fills.json
+404d4ab06af9e4617e45fd1d48251880e5cd3d27e0d93d5ae926d9c21dd6f5ec  examples/fixtures/CI-C-buy-then-sell.json
+a354743b58d7d3cbcdea18466d2d8f6453918d73eab733f504104c41ac762d9e  examples/fixtures/CI-D-deposit-withdraw.json
+77642c9a6f63705d48ca9999169807cda0647b112475780f0039feae6a59ebe1  examples/fixtures/CI-E-rejected-order.json
+fca09f5d5ca709f4d286507e498e8694a0a65023e2a8262f69a332119469fc02  examples/fixtures/CI-F-partial-then-cancel.json
+28e012be06d6addf06e48204d31c54e1ab0cde23ad1724a67341322db2ad0e70  examples/fixtures/CI-G-cash-update-dropped.json
+67a0b441aa17d0a37f7b781dabd34d216663d3efdc2b36192f9be70a6d565343  examples/fixtures/CI-H-fee-overdraft.json
+e42994847bdd94d40ec64e4e8088bc983c7ecd0782fab17dd9776f198ec5c27d  examples/fixtures/CI-I-overfill.json
+eea13a28261f52c83a7d4dea7488cc92cb932baccf2cadcc2ed9b2a2f62b0b92  examples/fixtures/CI-J-oversell.json
+22c0ad8f1d639ecfd79a127377cda69a9b8b53a43571492dc74c0598bb3a7d97  examples/fixtures/CI-K-duplicate-fee.json
+2dfb79c63406c2e524fbf881869776092134452ddb0da26bdc20c5cfeec1aebe  examples/fixtures/CI-L-missing-snapshot.json
+2ceda23aa70c701ac51966dace179bdc6829b1803e9a5fd1216a1e187ffa0394  examples/fixtures/CI-M-duplicate-event-id.json
+7d095cf401be37b955082e3e8636fecb7193c8dcc0c96e47f774c09a882ac20e  examples/fixtures/CI-N-unknown-event-type.json
+examples/fixtures/CI-A-valid-buy.json: OK
+examples/fixtures/CI-B-partial-fills.json: OK
+examples/fixtures/CI-C-buy-then-sell.json: OK
+examples/fixtures/CI-D-deposit-withdraw.json: OK
+examples/fixtures/CI-E-rejected-order.json: OK
+examples/fixtures/CI-F-partial-then-cancel.json: OK
+examples/fixtures/CI-G-cash-update-dropped.json: OK
+examples/fixtures/CI-H-fee-overdraft.json: OK
+examples/fixtures/CI-I-overfill.json: OK
+examples/fixtures/CI-J-oversell.json: OK
+examples/fixtures/CI-K-duplicate-fee.json: OK
+examples/fixtures/CI-L-missing-snapshot.json: OK
+examples/fixtures/CI-M-duplicate-event-id.json: OK
+examples/fixtures/CI-N-unknown-event-type.json: OK
+$ .venv/bin/python scripts/generate_fixtures.py --seed 20261129
+seed=20261129
+c11f3f0593f375cfccb1f3e4bba0f2aeef1befacf2793ad6e0fbda70df61e441  examples/fixtures/CI-A-valid-buy.json
+1ad3f0b18202917e1248518c11e00580bae549276845d576ac3c302ba009a3b4  examples/fixtures/CI-B-partial-fills.json
+404d4ab06af9e4617e45fd1d48251880e5cd3d27e0d93d5ae926d9c21dd6f5ec  examples/fixtures/CI-C-buy-then-sell.json
+a354743b58d7d3cbcdea18466d2d8f6453918d73eab733f504104c41ac762d9e  examples/fixtures/CI-D-deposit-withdraw.json
+77642c9a6f63705d48ca9999169807cda0647b112475780f0039feae6a59ebe1  examples/fixtures/CI-E-rejected-order.json
+fca09f5d5ca709f4d286507e498e8694a0a65023e2a8262f69a332119469fc02  examples/fixtures/CI-F-partial-then-cancel.json
+28e012be06d6addf06e48204d31c54e1ab0cde23ad1724a67341322db2ad0e70  examples/fixtures/CI-G-cash-update-dropped.json
+67a0b441aa17d0a37f7b781dabd34d216663d3efdc2b36192f9be70a6d565343  examples/fixtures/CI-H-fee-overdraft.json
+e42994847bdd94d40ec64e4e8088bc983c7ecd0782fab17dd9776f198ec5c27d  examples/fixtures/CI-I-overfill.json
+eea13a28261f52c83a7d4dea7488cc92cb932baccf2cadcc2ed9b2a2f62b0b92  examples/fixtures/CI-J-oversell.json
+22c0ad8f1d639ecfd79a127377cda69a9b8b53a43571492dc74c0598bb3a7d97  examples/fixtures/CI-K-duplicate-fee.json
+2dfb79c63406c2e524fbf881869776092134452ddb0da26bdc20c5cfeec1aebe  examples/fixtures/CI-L-missing-snapshot.json
+2ceda23aa70c701ac51966dace179bdc6829b1803e9a5fd1216a1e187ffa0394  examples/fixtures/CI-M-duplicate-event-id.json
+7d095cf401be37b955082e3e8636fecb7193c8dcc0c96e47f774c09a882ac20e  examples/fixtures/CI-N-unknown-event-type.json
+examples/fixtures/CI-A-valid-buy.json: OK
+examples/fixtures/CI-B-partial-fills.json: OK
+examples/fixtures/CI-C-buy-then-sell.json: OK
+examples/fixtures/CI-D-deposit-withdraw.json: OK
+examples/fixtures/CI-E-rejected-order.json: OK
+examples/fixtures/CI-F-partial-then-cancel.json: OK
+examples/fixtures/CI-G-cash-update-dropped.json: OK
+examples/fixtures/CI-H-fee-overdraft.json: OK
+examples/fixtures/CI-I-overfill.json: OK
+examples/fixtures/CI-J-oversell.json: OK
+examples/fixtures/CI-K-duplicate-fee.json: OK
+examples/fixtures/CI-L-missing-snapshot.json: OK
+examples/fixtures/CI-M-duplicate-event-id.json: OK
+examples/fixtures/CI-N-unknown-event-type.json: OK
+$ diff -u first second
+exit=0 (all 14 file hashes match on both runs)
+$ .venv/bin/python -m pytest -q tests/golden -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 25 items
+
+tests/golden/test_fixtures.py .........................                  [100%]
+
+============================== 25 passed in 0.78s ==============================
+exit=0
+
+$ .venv/bin/python -m pytest --collect-only -q tests/golden -k test_golden_status
+tests/golden/test_fixtures.py::test_golden_status[CI-A-valid-buy-PASS-None-None]
+tests/golden/test_fixtures.py::test_golden_status[CI-B-partial-fills-PASS-None-None]
+tests/golden/test_fixtures.py::test_golden_status[CI-C-buy-then-sell-PASS-None-None]
+tests/golden/test_fixtures.py::test_golden_status[CI-D-deposit-withdraw-PASS-None-None]
+tests/golden/test_fixtures.py::test_golden_status[CI-E-rejected-order-PASS-None-None]
+tests/golden/test_fixtures.py::test_golden_status[CI-F-partial-then-cancel-PASS-None-None]
+tests/golden/test_fixtures.py::test_golden_status[CI-G-cash-update-dropped-FAIL-CASH_LIMIT_BREACH-4]
+tests/golden/test_fixtures.py::test_golden_status[CI-H-fee-overdraft-FAIL-CASH_LIMIT_BREACH-4]
+tests/golden/test_fixtures.py::test_golden_status[CI-I-overfill-FAIL-OVERFILL-4]
+tests/golden/test_fixtures.py::test_golden_status[CI-J-oversell-FAIL-POSITION_LIMIT_BREACH-2]
+tests/golden/test_fixtures.py::test_golden_status[CI-K-duplicate-fee-FAIL-INVALID_FEE_ASSOCIATION-6]
+tests/golden/test_fixtures.py::test_golden_status[CI-L-missing-snapshot-INCOMPLETE-SNAPSHOT_COVERAGE_GAP-None]
+tests/golden/test_fixtures.py::test_golden_status[CI-M-duplicate-event-id-INVALID_INPUT-DUPLICATE_EVENT_ID-None]
+tests/golden/test_fixtures.py::test_golden_status[CI-N-unknown-event-type-INVALID_INPUT-UNKNOWN_EVENT_TYPE-None]
+
+14/25 tests collected (11 deselected) in 0.65s

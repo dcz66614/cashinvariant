@@ -1,0 +1,388 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=a2481e86f07e60098b5562cb1aa928f6709cf93d
+start=2026-12-19T23:01:56Z
+$ timeout 15s .venv/bin/streamlit run src/cashinvariant/ui/app.py --server.headless true --server.port 8752
+$ curl --fail --noproxy "*" http://127.0.0.1:8752/_stcore/health
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (7) Failed to connect to 127.0.0.1 port 8752 after 0 ms: Couldn't connect to server
+Warning: Problem : connection refused. Will retry in 1 seconds. 4 retries left.
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (7) Failed to connect to 127.0.0.1 port 8752 after 0 ms: Couldn't connect to server
+Warning: Problem : connection refused. Will retry in 2 seconds. 3 retries left.
+2026-12-19 23:01:58.081 Uvicorn server started on 127.0.0.1:8752
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8752
+
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100     2  100     2    0     0    870      0 --:--:-- --:--:-- --:--:--  1000
+ok
+curl_exit=0
+  Stopping...
+server_exit_after_stop=0
+end=2026-12-19T23:02:00Z
+
+start=2026-12-19T23:02:45Z
+$ .venv/bin/python /tmp/p052_capture_ui.py
+2026-12-19 23:02:46.630 Uvicorn server started on 127.0.0.1:8752
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8752
+
+  Stopping...
+Traceback (most recent call last):
+  File "/tmp/p052_capture_ui.py", line 116, in <module>
+    capture(profile, output, export_file)
+  File "/tmp/p052_capture_ui.py", line 28, in capture
+    devtools = wait_for(lambda: (Path(browser) / "DevToolsActivePort").read_text().splitlines())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/p052_capture_ui.py", line 24, in wait_for
+    raise RuntimeError("Browser smoke timed out")
+RuntimeError: Browser smoke timed out
+exit=1
+end=2026-12-19T23:03:02Z
+
+Initial Chromium startup required the installed image WebGL policy. Retrying with that policy.
+start=2026-12-19T23:03:38Z
+$ .venv/bin/python /tmp/p052_capture_ui.py
+2026-12-19 23:03:39.742 Uvicorn server started on 127.0.0.1:8752
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8752
+
+
+start=2026-12-19T23:03:51Z
+$ .venv/bin/python /tmp/p052_capture_ui.py
+  Stopping...
+Traceback (most recent call last):
+  File "/tmp/p052_capture_ui.py", line 116, in <module>
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost",
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/p052_capture_ui.py", line 28, in capture
+    def capture(browser, output, export_file=None):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/p052_capture_ui.py", line 24, in wait_for
+    sleep(0.15)
+^^^^^^^^^^^^^^^^
+RuntimeError: Browser smoke timed out
+exit=1
+end=2026-12-19T23:03:55Z
+2026-12-19 23:03:55.603 Uvicorn server started on 127.0.0.1:8752
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8752
+
+[57319:57336:1219/230352.955293:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[57319:57336:1219/230352.956209:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57336:1219/230352.971708:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[57319:57336:1219/230352.971833:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[57319:57336:1219/230352.971868:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[57319:57336:1219/230352.971891:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57336:1219/230352.990615:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57341:1219/230353.008329:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57341:1219/230353.008374:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57341:1219/230353.008388:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57336:1219/230356.877209:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57336:1219/230356.995876:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+
+DevTools listening on ws://127.0.0.1:34359/devtools/browser/6e6a6310-5d8e-40f1-9890-789e78936610
+[57319:57319:1219/230357.266313:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[57319:57336:1219/230357.266457:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57319:1219/230357.266561:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[57319:57336:1219/230357.266603:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57319:1219/230357.268596:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[57319:57319:1219/230357.278413:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[57319:57319:1219/230357.356718:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[57319:57319:1219/230357.358787:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[57319:57336:1219/230357.360277:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57336:1219/230357.360353:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[57319:57336:1219/230357.360383:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[57319:57319:1219/230357.453668:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[57319:57336:1219/230357.453773:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57319:1219/230357.453806:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type:
+[57319:57319:1219/230357.489228:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[57319:57336:1219/230357.489682:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[57319:57319:1219/230357.564813:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+
+  Stopping...
+Traceback (most recent call last):
+  File "/tmp/p052_capture_ui.py", line 120, in <module>
+    capture(profile, output, export_file)
+  File "/tmp/p052_capture_ui.py", line 71, in capture
+    wait_for(lambda: evaluate(f"Boolean({run_button})"))
+  File "/tmp/p052_capture_ui.py", line 25, in wait_for
+    raise RuntimeError("Browser smoke timed out")
+RuntimeError: Browser smoke timed out
+exit=1
+end=2026-12-19T23:04:13Z
+
+start=2026-12-19T23:05:01Z
+$ .venv/bin/python /tmp/p052_capture_ui.py
+2026-12-19 23:05:02.188 Uvicorn server started on 127.0.0.1:8752
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8752
+
+{"url":"chrome-error://chromewebdata/","text":"This site can’t be reached\n\nCheck if there is a typo in 127.0.0.1.\n\nDNS_PROBE_FINISHED_NXDOMAIN\nReload"} [browser error-page data URLs omitted]
+
+Traceback (most recent call last):
+  File "/tmp/p052_capture_ui.py", line 124, in <module>
+    capture(profile, output, export_file)
+  File "/tmp/p052_capture_ui.py", line 72, in capture
+    wait_for(lambda: evaluate(f"Boolean({run_button})"))
+  File "/tmp/p052_capture_ui.py", line 25, in wait_for
+    raise RuntimeError("Browser smoke timed out")
+RuntimeError: Browser smoke timed out
+exit=1
+end=2026-12-19T23:05:18Z
+
+start=2026-12-19T23:05:56Z
+$ .venv/bin/python /tmp/p052_capture_ui.py
+2026-12-19 23:05:57.397 Uvicorn server started on 127.0.0.1:8752
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8752
+
+  Stopping...
+{"url":"chrome-error://chromewebdata/","text":"127.0.0.1 is blocked\n\nThe connection is blocked because it was initiated by a public page to connect to devices or servers on your local network.\n\nERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS"} ['http://127.0.0.1:8752/']
+Traceback (most recent call last):
+  File "/tmp/p052_capture_ui.py", line 124, in <module>
+    capture(profile, output, export_file)
+  File "/tmp/p052_capture_ui.py", line 72, in capture
+    wait_for(lambda: evaluate(f"Boolean({run_button})"))
+  File "/tmp/p052_capture_ui.py", line 25, in wait_for
+    raise RuntimeError("Browser smoke timed out")
+RuntimeError: Browser smoke timed out
+exit=1
+end=2026-12-19T23:06:13Z
+
+The loopback health check passed. Managed Chromium blocked page navigation under its local-network policy, so no Streamlit screenshots were captured. AppTest covered fixture selection, uploads, all statuses, witness sequences, and report download availability in T011_acceptance.log.
+
+base_commit=23bedc488f91891a8035b0c1d1ce46277bc5c0ca
+start=2026-12-19T23:07:35Z
+$ .venv/bin/python /tmp/p052_capture_ui.py out/T012-browser.html
+Captured T012-offline-HTML.png
+Browser requests observed: 1; external HTTP(S): []
+exit=0
+end=2026-12-19T23:07:38Z
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:16:45+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m pytest -q --hypothesis-seed=20261129 -v tests/e2e -k 'not without_network'
+[stdout]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 9 items / 1 deselected / 8 selected
+
+tests/e2e/test_acceptance.py F                                           [ 12%]
+tests/e2e/test_ui_smoke.py .......                                       [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_upload_and_export ____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74d71d6169c0>
+
+    def test_upload_and_export(monkeypatch):
+        # Keep the real AppTest media manager so the registered report downloads
+        # can be fetched after the script run ends.
+        managers = []
+        original = MediaFileManager.__init__
+    
+        def remember_manager(self, *args, **kwargs):
+            original(self, *args, **kwargs)
+            managers.append(self)
+    
+        monkeypatch.setattr(MediaFileManager, "__init__", remember_manager)
+        source = (FIXTURE_DIR / f"{FAIL_FIXTURE}.json").read_bytes()
+        app = AppTest.from_file(str(APP)).run()
+        app.file_uploader(key="upload").upload("events.json", source, "application/json").run()
+>       app.button(key="run").click().run()
+
+tests/e2e/test_acceptance.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/element_tree.py:501: in run
+    return self.root.run(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/element_tree.py:4396: in run
+    result = self._runner._run(
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/app_test.py:725: in _run
+    self._tree = script_runner.run(
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/local_script_runner.py:236: in run
+    require_widgets_deltas(self, timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runner = LocalScriptRunner(forward_msg_queue=<streamlit.runtime.forward_msg_queue.ForwardMsgQueue object at 0x74d71b762ba0>, sc...0-411b-a1cc-8f8f802d2aa3', fragment_ids=())}, {'client_state': page_script_hash: "e4608d489b4d67d9cfa0b7280f2a5317"
+}])
+timeout = 3
+
+    def require_widgets_deltas(runner: LocalScriptRunner, timeout: float = 3) -> None:
+        """Wait for the given ScriptRunner to emit a completion event. If the timeout
+        is reached, the runner will be shutdown and an error will be thrown.
+        """
+    
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            time.sleep(0.001)
+            if runner.script_stopped():
+                return
+    
+        # If we get here, the runner hasn't yet completed before our
+        # timeout. Create an error string for debugging.
+        err_string = f"AppTest script run timed out after {timeout}(s)"
+    
+        # Shutdown the runner before throwing an error, so that the script
+        # doesn't hang forever.
+        runner.request_stop()
+        runner.join()
+    
+>       raise RuntimeError(err_string)
+E       RuntimeError: AppTest script run timed out after 3(s)
+
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/local_script_runner.py:315: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+2026-12-19 23:16:58.057 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:542 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=========================== short test summary info ============================
+FAILED tests/e2e/test_acceptance.py::test_upload_and_export - RuntimeError: A...
+================== 1 failed, 7 passed, 1 deselected in 30.99s ==================
+[stderr]
+exit=1
+end=2026-12-19T23:17:25+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:24:55+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m pytest -q -v tests/e2e -k 'not without_network'
+[stdout]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 9 items / 1 deselected / 8 selected
+
+tests/e2e/test_acceptance.py .                                           [ 12%]
+tests/e2e/test_ui_smoke.py .......                                       [100%]
+
+======================= 8 passed, 1 deselected in 35.22s =======================
+[stderr]
+exit=0
+end=2026-12-19T23:25:38+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:27+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q -v tests/e2e -k 'not without_network'
+[stdout]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 9 items / 1 deselected / 8 selected
+
+tests/e2e/test_acceptance.py .                                           [ 12%]
+tests/e2e/test_ui_smoke.py .......                                       [100%]
+
+======================= 8 passed, 1 deselected in 4.65s ========================
+[stderr]
+exit=0
+end=2026-12-19T23:44:32+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:10+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q -v tests/e2e -k 'not without_network'
+[stdout]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 9 items / 1 deselected / 8 selected
+
+tests/e2e/test_acceptance.py .                                           [ 12%]
+tests/e2e/test_ui_smoke.py .......                                       [100%]
+
+======================= 8 passed, 1 deselected in 2.92s ========================
+[stderr]
+exit=0
+end=2026-12-20T00:11:14+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:46+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q -v tests/e2e -k 'not without_network'
+[stdout]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 9 items / 1 deselected / 8 selected
+
+tests/e2e/test_acceptance.py .                                           [ 12%]
+tests/e2e/test_ui_smoke.py .......                                       [100%]
+
+======================= 8 passed, 1 deselected in 3.63s ========================
+[stderr]
+exit=0
+end=2026-12-20T00:36:51+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:12+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q -v tests/e2e -k 'not without_network'
+[stdout]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 9 items / 1 deselected / 8 selected
+
+tests/e2e/test_acceptance.py .                                           [ 12%]
+tests/e2e/test_ui_smoke.py .......                                       [100%]
+
+======================= 8 passed, 1 deselected in 8.28s ========================
+[stderr]
+exit=0
+end=2026-12-20T00:53:23+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:22+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q -v tests/e2e -k 'not without_network'
+[stdout]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 9 items / 1 deselected / 8 selected
+
+tests/e2e/test_acceptance.py .                                           [ 12%]
+tests/e2e/test_ui_smoke.py .......                                       [100%]
+
+======================= 8 passed, 1 deselected in 4.85s ========================
+[stderr]
+exit=0
+end=2026-12-20T01:00:28+00:00
+

@@ -1,0 +1,17 @@
+$ .venv/bin/python -m pytest -q tests/test_oracle_contract.py
+..................                                                       [100%]
+18 passed in 0.44s
+exit=0
+
+$ rg -n "^(from|import) " tests/oracle/reference_ledger.py
+3:from dataclasses import dataclass
+4:from decimal import Context, Decimal, MAX_EMAX, MIN_EMIN, localcontext
+exit=0
+
+Oracle review: all imports are from the standard library. Replay uses signed per-fill cash and quantity changes, exact intermediate decimal arithmetic, and independent rounding for each fill. Snapshots never alter the computed state.
+
+$ .venv/bin/python -m pytest -q tests/test_schema.py tests/test_io.py tests/test_oracle_contract.py
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 1.72s
+exit=0

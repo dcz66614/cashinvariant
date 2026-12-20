@@ -1,0 +1,14 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:28+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q -s tests/e2e/test_acceptance.py::test_cli_and_ui_without_network
+[stdout]
+FAIL (5 events)
+.Intercepted outbound socket/DNS attempts: 0 []
+
+1 passed in 2.10s
+[stderr]
+2026-12-20 01:00:29.629 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+exit=0
+end=2026-12-20T01:00:32+00:00
+

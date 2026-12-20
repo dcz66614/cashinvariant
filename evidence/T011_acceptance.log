@@ -1,0 +1,18 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=a2481e86f07e60098b5562cb1aa928f6709cf93d
+
+start=2026-12-19T23:01:43Z
+$ .venv/bin/python -m pytest -q tests/e2e/test_ui_smoke.py
+.......                                                                  [100%]
+7 passed in 2.74s
+exit=0
+end=2026-12-19T23:01:47Z
+
+start=2026-12-19T23:01:47Z
+$ .venv/bin/python -m pytest -q
+........................................................................ [ 41%]
+........................................................................ [ 83%]
+.............................                                            [100%]
+173 passed in 20.55s
+exit=0
+end=2026-12-19T23:02:09Z

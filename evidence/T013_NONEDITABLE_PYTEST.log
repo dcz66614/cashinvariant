@@ -1,0 +1,48 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:14:35+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m pytest -q --hypothesis-seed=20261129
+[stdout]
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/e2e/test_acceptance.py _________________
+tests/e2e/test_acceptance.py:15: in <module>
+    from test_ui_smoke import APP, FAIL_FIXTURE, FIXTURE_DIR
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+.staging/t013-venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests/e2e/test_ui_smoke.py:55: in <module>
+    ((FIXTURE_DIR / f"{PASS_FIXTURE}.json").read_bytes(), "PASS"),
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/lib/python3.12/examples/fixtures/CI-A-valid-buy.json'
+_________________ ERROR collecting tests/e2e/test_ui_smoke.py __________________
+tests/e2e/test_ui_smoke.py:55: in <module>
+    ((FIXTURE_DIR / f"{PASS_FIXTURE}.json").read_bytes(), "PASS"),
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/lib/python3.12/examples/fixtures/CI-A-valid-buy.json'
+=========================== short test summary info ============================
+ERROR tests/e2e/test_acceptance.py - FileNotFoundError: [Errno 2] No such fil...
+ERROR tests/e2e/test_ui_smoke.py - FileNotFoundError: [Errno 2] No such file ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 12.20s
+[stderr]
+exit=2
+end=2026-12-19T23:15:06+00:00
+

@@ -1,0 +1,14 @@
+== (iv) wheel non-editable install ==
+version 1.0.1
+module /home/hatch/workspace/tmp-cache/t017/wheeltest/.venv/lib/python3.12/site-packages/cashinvariant/__init__.py
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+........................................................................ [100%]
+288 passed in 131.09s (0:02:11)
+pytest exit=0
+== (v) CLI exit codes (wheel venv) ==
+PASS (3 events)
+CI-A exit=0
+FAIL (5 events)
+CI-G exit=1

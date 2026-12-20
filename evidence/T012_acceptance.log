@@ -1,0 +1,35 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=23bedc488f91891a8035b0c1d1ce46277bc5c0ca
+
+start=2026-12-19T23:07:14Z
+$ .venv/bin/python -m pytest -q tests/test_export.py tests/e2e/test_ui_smoke.py
+..............                                                           [100%]
+14 passed in 2.90s
+exit=0
+end=2026-12-19T23:07:18Z
+
+start=2026-12-19T23:07:18Z
+$ .venv/bin/python -m pytest -q
+........................................................................ [ 40%]
+........................................................................ [ 80%]
+....................................                                     [100%]
+180 passed in 18.92s
+exit=0
+end=2026-12-19T23:07:39Z
+
+start=2026-12-19T23:07:39Z
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report out/T012-CI-G.json --html out/T012-CI-G.html
+FAIL (5 events)
+exit=1 (expected 1 for CI-G)
+end=2026-12-19T23:07:39Z
+$ sha256sum out/T012-CI-G.json out/T012-CI-G.html
+35327da7b4bd1d067378402e3b663db89f34045655e8bfbfe0a642863d4fa803  out/T012-CI-G.json
+a48ba80e92477add2c19b3d904c76a423406256c8a5769c591ac9bc3e0d9986d  out/T012-CI-G.html
+
+start=2026-12-19T23:07:57Z
+$ .venv/bin/python - (pytest AppTest and export suite with a socket audit hook)
+..............                                                           [100%]
+14 passed in 3.67s
+Python DNS and socket connection attempts: 0
+exit=0
+end=2026-12-19T23:08:02Z

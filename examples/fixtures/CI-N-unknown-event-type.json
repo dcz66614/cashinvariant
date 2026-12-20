@@ -1,0 +1,31 @@
+{
+  "account": {
+    "account_id": "SYNTH-CI-N",
+    "currency": "USD",
+    "currency_exponent": 2,
+    "mode": "CASH_LONG_ONLY",
+    "opening_cash_minor": 10383,
+    "opening_positions": {},
+    "rounding": "ROUND_HALF_EVEN"
+  },
+  "coverage": {
+    "complete": true,
+    "snapshot_policy": "after_each_financial_event"
+  },
+  "events": [
+    {
+      "event_id": "e1",
+      "seq": 1,
+      "type": "MARK"
+    },
+    {
+      "cash_minor": 10383,
+      "event_id": "e2",
+      "positions": {},
+      "seq": 2,
+      "source_kind": "engine_reported",
+      "type": "ACCOUNT_SNAPSHOT"
+    }
+  ],
+  "schema": "cashinvariant.events/v1"
+}

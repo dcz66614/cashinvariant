@@ -1,0 +1,9 @@
+$ .venv/bin/python -m pytest -q tests/test_schema.py
+..................................                                       [100%]
+34 passed in 1.45s
+exit=0
+
+$ sha256sum schemas/events-v1.schema.json schemas/report-v1.schema.json
+9947f5c4aab91c42a4a466f1dee08e44ad0b92697e2111bd68deea974877341a  schemas/events-v1.schema.json
+a45674f94e0580b3e7ebad3ec89118988f973de4bce2ecc75034554d1b3a1cc0  schemas/report-v1.schema.json
+exit=0

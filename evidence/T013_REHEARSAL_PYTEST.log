@@ -1,0 +1,547 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:16:26+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m pytest -q --hypothesis-seed=20261129
+[stdout]
+F......................................F................................ [ 39%]
+........................................................................ [ 79%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_upload_and_export ____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b373cbfd6a0>
+
+    def test_upload_and_export(monkeypatch):
+        # Keep the real AppTest media manager so the registered report downloads
+        # can be fetched after the script run ends.
+        managers = []
+        original = MediaFileManager.__init__
+    
+        def remember_manager(self, *args, **kwargs):
+            original(self, *args, **kwargs)
+            managers.append(self)
+    
+        monkeypatch.setattr(MediaFileManager, "__init__", remember_manager)
+        source = (FIXTURE_DIR / f"{FAIL_FIXTURE}.json").read_bytes()
+        app = AppTest.from_file(str(APP)).run()
+        app.file_uploader(key="upload").upload("events.json", source, "application/json").run()
+>       app.button(key="run").click().run()
+
+tests/e2e/test_acceptance.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/element_tree.py:501: in run
+    return self.root.run(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/element_tree.py:4396: in run
+    result = self._runner._run(
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/app_test.py:725: in _run
+    self._tree = script_runner.run(
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/local_script_runner.py:236: in run
+    require_widgets_deltas(self, timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runner = LocalScriptRunner(forward_msg_queue=<streamlit.runtime.forward_msg_queue.ForwardMsgQueue object at 0x7b373930b740>, sc...4-4348-b6b2-bbec7bff2653', fragment_ids=())}, {'client_state': page_script_hash: "e4608d489b4d67d9cfa0b7280f2a5317"
+}])
+timeout = 3
+
+    def require_widgets_deltas(runner: LocalScriptRunner, timeout: float = 3) -> None:
+        """Wait for the given ScriptRunner to emit a completion event. If the timeout
+        is reached, the runner will be shutdown and an error will be thrown.
+        """
+    
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            time.sleep(0.001)
+            if runner.script_stopped():
+                return
+    
+        # If we get here, the runner hasn't yet completed before our
+        # timeout. Create an error string for debugging.
+        err_string = f"AppTest script run timed out after {timeout}(s)"
+    
+        # Shutdown the runner before throwing an error, so that the script
+        # doesn't hang forever.
+        runner.request_stop()
+        runner.join()
+    
+>       raise RuntimeError(err_string)
+E       RuntimeError: AppTest script run timed out after 3(s)
+
+.staging/t013-venv/lib/python3.12/site-packages/streamlit/testing/v1/local_script_runner.py:315: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+2026-12-19 23:16:43.180 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:542 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_______________ test_valid_stream_matches_oracle_at_every_event ________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/hatch/workspace/p052-establishment/P052-cashinvariant/tests/property/test_oracle_parity.py", line 100, in test_valid_stream_matches_oracle_at_every_event
+  |     @given(source=valid_streams())
+  |                    ^^^
+  | hypothesis.errors.FlakyFailure: Hypothesis test_valid_stream_matches_oracle_at_every_event(source={'schema': 'cashinvariant.events/v1',
+  |  'account': {'account_id': 'SYNTH-PROPERTY',
+  |   'mode': 'CASH_LONG_ONLY',
+  |   'currency': 'USD',
+  |   'currency_exponent': 2,
+  |   'rounding': 'ROUND_HALF_EVEN',
+  |   'opening_cash_minor': 108048,
+  |   'opening_positions': {'ABC': '4.2', 'XYZ': '2.9'}},
+  |  'coverage': {'complete': True,
+  |   'snapshot_policy': 'after_each_financial_event'},
+  |  'events': [{'seq': 1,
+  |    'event_id': 'e1',
+  |    'type': 'ORDER_ACCEPTED',
+  |    'order_id': 'o0',
+  |    'side': 'BUY',
+  |    'instrument': 'XYZ',
+  |    'qty': '1.8'},
+  |   {'seq': 2,
+  |    'event_id': 'e2',
+  |    'type': 'FILL',
+  |    'fill_id': 'f0-0',
+  |    'order_id': 'o0',
+  |    'qty': '0.1',
+  |    'price': '1.024'},
+  |   {'seq': 3,
+  |    'event_id': 'e3',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 108038,
+  |    'positions': {'ABC': '4.2', 'XYZ': '3.0'},
+  |    'fees_total_minor': 0,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 4,
+  |    'event_id': 'e4',
+  |    'type': 'FILL',
+  |    'fill_id': 'f0-1',
+  |    'order_id': 'o0',
+  |    'qty': '1.6',
+  |    'price': '0.212'},
+  |   {'seq': 5,
+  |    'event_id': 'e5',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 108004,
+  |    'positions': {'ABC': '4.2', 'XYZ': '4.6'},
+  |    'fees_total_minor': 0,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 6,
+  |    'event_id': 'e6',
+  |    'type': 'FILL',
+  |    'fill_id': 'f0-2',
+  |    'order_id': 'o0',
+  |    'qty': '0.1',
+  |    'price': '1.405'},
+  |   {'seq': 7,
+  |    'event_id': 'e7',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 107990,
+  |    'positions': {'ABC': '4.2', 'XYZ': '4.7'},
+  |    'fees_total_minor': 0,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 8,
+  |    'event_id': 'e8',
+  |    'type': 'FEE',
+  |    'fee_id': 'fee-f0-2',
+  |    'fill_id': 'f0-2',
+  |    'amount_minor': -50,
+  |    'currency': 'USD'},
+  |   {'seq': 9,
+  |    'event_id': 'e9',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 108040,
+  |    'positions': {'ABC': '4.2', 'XYZ': '4.7'},
+  |    'fees_total_minor': -50,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 10,
+  |    'event_id': 'e10',
+  |    'type': 'ORDER_ACCEPTED',
+  |    'order_id': 'o1',
+  |    'side': 'SELL',
+  |    'instrument': 'XYZ',
+  |    'qty': '1.8'},
+  |   {'seq': 11,
+  |    'event_id': 'e11',
+  |    'type': 'FILL',
+  |    'fill_id': 'f1-0',
+  |    'order_id': 'o1',
+  |    'qty': '0.9',
+  |    'price': '20.000'},
+  |   {'seq': 12,
+  |    'event_id': 'e12',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 109840,
+  |    'positions': {'ABC': '4.2', 'XYZ': '3.8'},
+  |    'fees_total_minor': -50,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 13,
+  |    'event_id': 'e13',
+  |    'type': 'ORDER_ACCEPTED',
+  |    'order_id': 'o2',
+  |    'side': 'SELL',
+  |    'instrument': 'XYZ',
+  |    'qty': '3.3'},
+  |   {'seq': 14,
+  |    'event_id': 'e14',
+  |    'type': 'FILL',
+  |    'fill_id': 'f2-0',
+  |    'order_id': 'o2',
+  |    'qty': '2.5',
+  |    'price': '0.807'},
+  |   {'seq': 15,
+  |    'event_id': 'e15',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 110042,
+  |    'positions': {'ABC': '4.2', 'XYZ': '1.3'},
+  |    'fees_total_minor': -50,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 16,
+  |    'event_id': 'e16',
+  |    'type': 'FEE',
+  |    'fee_id': 'fee-f2-0',
+  |    'fill_id': 'f2-0',
+  |    'amount_minor': -45,
+  |    'currency': 'USD'},
+  |   {'seq': 17,
+  |    'event_id': 'e17',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 110087,
+  |    'positions': {'ABC': '4.2', 'XYZ': '1.3'},
+  |    'fees_total_minor': -95,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 18,
+  |    'event_id': 'e18',
+  |    'type': 'FILL',
+  |    'fill_id': 'f2-1',
+  |    'order_id': 'o2',
+  |    'qty': '0.1',
+  |    'price': '10.975'},
+  |   {'seq': 19,
+  |    'event_id': 'e19',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 110197,
+  |    'positions': {'ABC': '4.2', 'XYZ': '1.2'},
+  |    'fees_total_minor': -95,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 20,
+  |    'event_id': 'e20',
+  |    'type': 'FEE',
+  |    'fee_id': 'fee-f2-1',
+  |    'fill_id': 'f2-1',
+  |    'amount_minor': 41,
+  |    'currency': 'USD'},
+  |   {'seq': 21,
+  |    'event_id': 'e21',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 110156,
+  |    'positions': {'ABC': '4.2', 'XYZ': '1.2'},
+  |    'fees_total_minor': -54,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 22,
+  |    'event_id': 'e22',
+  |    'type': 'FILL',
+  |    'fill_id': 'f2-2',
+  |    'order_id': 'o2',
+  |    'qty': '0.3',
+  |    'price': '13.278'},
+  |   {'seq': 23,
+  |    'event_id': 'e23',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 110554,
+  |    'positions': {'ABC': '4.2', 'XYZ': '0.9'},
+  |    'fees_total_minor': -54,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 24,
+  |    'event_id': 'e24',
+  |    'type': 'FEE',
+  |    'fee_id': 'fee-f2-2',
+  |    'fill_id': 'f2-2',
+  |    'amount_minor': 50,
+  |    'currency': 'USD'},
+  |   {'seq': 25,
+  |    'event_id': 'e25',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 110504,
+  |    'positions': {'ABC': '4.2', 'XYZ': '0.9'},
+  |    'fees_total_minor': -4,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 26,
+  |    'event_id': 'e26',
+  |    'type': 'CASH_ADJUSTMENT',
+  |    'adjustment_id': 'a3',
+  |    'amount_minor': -198,
+  |    'kind': 'WITHDRAWAL'},
+  |   {'seq': 27,
+  |    'event_id': 'e27',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 110306,
+  |    'positions': {'ABC': '4.2', 'XYZ': '0.9'},
+  |    'fees_total_minor': -4,
+  |    'source_kind': 'engine_reported'},
+  |   {'seq': 28,
+  |    'event_id': 'e28',
+  |    'type': 'ORDER_ACCEPTED',
+  |    'order_id': 'o3',
+  |    'side': 'SELL',
+  |    'instrument': 'XYZ',
+  |    'qty': '0.4'},
+  |   {'seq': 29,
+  |    'event_id': 'e29',
+  |    'type': 'FILL',
+  |    'fill_id': 'f3-0',
+  |    'order_id': 'o3',
+  |    'qty': '0.3',
+  |    'price': '3.831'},
+  |   {'seq': 30,
+  |    'event_id': 'e30',
+  |    'type': 'ACCOUNT_SNAPSHOT',
+  |    'cash_minor': 110421,
+  |    'positions': {'ABC': '4.2', 'XYZ': '0.6'},
+  |    'fees_total_minor': -4,
+  |    'source_kind': 'engine_reported'}]}) produces unreliable results: Failed on the first call but did not on a subsequent one (1 sub-exception)
+  | Failing test case: test_valid_stream_matches_oracle_at_every_event(
+  |     source={'schema': 'cashinvariant.events/v1',
+  |      'account': {'account_id': 'SYNTH-PROPERTY',
+  |       'mode': 'CASH_LONG_ONLY',
+  |       'currency': 'USD',
+  |       'currency_exponent': 2,
+  |       'rounding': 'ROUND_HALF_EVEN',
+  |       'opening_cash_minor': 108048,
+  |       'opening_positions': {'ABC': '4.2', 'XYZ': '2.9'}},
+  |      'coverage': {'complete': True,
+  |       'snapshot_policy': 'after_each_financial_event'},
+  |      'events': [{'seq': 1,
+  |        'event_id': 'e1',
+  |        'type': 'ORDER_ACCEPTED',
+  |        'order_id': 'o0',
+  |        'side': 'BUY',
+  |        'instrument': 'XYZ',
+  |        'qty': '1.8'},
+  |       {'seq': 2,
+  |        'event_id': 'e2',
+  |        'type': 'FILL',
+  |        'fill_id': 'f0-0',
+  |        'order_id': 'o0',
+  |        'qty': '0.1',
+  |        'price': '1.024'},
+  |       {'seq': 3,
+  |        'event_id': 'e3',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 108038,
+  |        'positions': {'ABC': '4.2', 'XYZ': '3.0'},
+  |        'fees_total_minor': 0,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 4,
+  |        'event_id': 'e4',
+  |        'type': 'FILL',
+  |        'fill_id': 'f0-1',
+  |        'order_id': 'o0',
+  |        'qty': '1.6',
+  |        'price': '0.212'},
+  |       {'seq': 5,
+  |        'event_id': 'e5',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 108004,
+  |        'positions': {'ABC': '4.2', 'XYZ': '4.6'},
+  |        'fees_total_minor': 0,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 6,
+  |        'event_id': 'e6',
+  |        'type': 'FILL',
+  |        'fill_id': 'f0-2',
+  |        'order_id': 'o0',
+  |        'qty': '0.1',
+  |        'price': '1.405'},
+  |       {'seq': 7,
+  |        'event_id': 'e7',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 107990,
+  |        'positions': {'ABC': '4.2', 'XYZ': '4.7'},
+  |        'fees_total_minor': 0,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 8,
+  |        'event_id': 'e8',
+  |        'type': 'FEE',
+  |        'fee_id': 'fee-f0-2',
+  |        'fill_id': 'f0-2',
+  |        'amount_minor': -50,
+  |        'currency': 'USD'},
+  |       {'seq': 9,
+  |        'event_id': 'e9',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 108040,
+  |        'positions': {'ABC': '4.2', 'XYZ': '4.7'},
+  |        'fees_total_minor': -50,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 10,
+  |        'event_id': 'e10',
+  |        'type': 'ORDER_ACCEPTED',
+  |        'order_id': 'o1',
+  |        'side': 'SELL',
+  |        'instrument': 'XYZ',
+  |        'qty': '1.8'},
+  |       {'seq': 11,
+  |        'event_id': 'e11',
+  |        'type': 'FILL',
+  |        'fill_id': 'f1-0',
+  |        'order_id': 'o1',
+  |        'qty': '0.9',
+  |        'price': '20.000'},
+  |       {'seq': 12,
+  |        'event_id': 'e12',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 109840,
+  |        'positions': {'ABC': '4.2', 'XYZ': '3.8'},
+  |        'fees_total_minor': -50,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 13,
+  |        'event_id': 'e13',
+  |        'type': 'ORDER_ACCEPTED',
+  |        'order_id': 'o2',
+  |        'side': 'SELL',
+  |        'instrument': 'XYZ',
+  |        'qty': '3.3'},
+  |       {'seq': 14,
+  |        'event_id': 'e14',
+  |        'type': 'FILL',
+  |        'fill_id': 'f2-0',
+  |        'order_id': 'o2',
+  |        'qty': '2.5',
+  |        'price': '0.807'},
+  |       {'seq': 15,
+  |        'event_id': 'e15',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 110042,
+  |        'positions': {'ABC': '4.2', 'XYZ': '1.3'},
+  |        'fees_total_minor': -50,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 16,
+  |        'event_id': 'e16',
+  |        'type': 'FEE',
+  |        'fee_id': 'fee-f2-0',
+  |        'fill_id': 'f2-0',
+  |        'amount_minor': -45,
+  |        'currency': 'USD'},
+  |       {'seq': 17,
+  |        'event_id': 'e17',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 110087,
+  |        'positions': {'ABC': '4.2', 'XYZ': '1.3'},
+  |        'fees_total_minor': -95,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 18,
+  |        'event_id': 'e18',
+  |        'type': 'FILL',
+  |        'fill_id': 'f2-1',
+  |        'order_id': 'o2',
+  |        'qty': '0.1',
+  |        'price': '10.975'},
+  |       {'seq': 19,
+  |        'event_id': 'e19',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 110197,
+  |        'positions': {'ABC': '4.2', 'XYZ': '1.2'},
+  |        'fees_total_minor': -95,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 20,
+  |        'event_id': 'e20',
+  |        'type': 'FEE',
+  |        'fee_id': 'fee-f2-1',
+  |        'fill_id': 'f2-1',
+  |        'amount_minor': 41,
+  |        'currency': 'USD'},
+  |       {'seq': 21,
+  |        'event_id': 'e21',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 110156,
+  |        'positions': {'ABC': '4.2', 'XYZ': '1.2'},
+  |        'fees_total_minor': -54,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 22,
+  |        'event_id': 'e22',
+  |        'type': 'FILL',
+  |        'fill_id': 'f2-2',
+  |        'order_id': 'o2',
+  |        'qty': '0.3',
+  |        'price': '13.278'},
+  |       {'seq': 23,
+  |        'event_id': 'e23',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 110554,
+  |        'positions': {'ABC': '4.2', 'XYZ': '0.9'},
+  |        'fees_total_minor': -54,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 24,
+  |        'event_id': 'e24',
+  |        'type': 'FEE',
+  |        'fee_id': 'fee-f2-2',
+  |        'fill_id': 'f2-2',
+  |        'amount_minor': 50,
+  |        'currency': 'USD'},
+  |       {'seq': 25,
+  |        'event_id': 'e25',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 110504,
+  |        'positions': {'ABC': '4.2', 'XYZ': '0.9'},
+  |        'fees_total_minor': -4,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 26,
+  |        'event_id': 'e26',
+  |        'type': 'CASH_ADJUSTMENT',
+  |        'adjustment_id': 'a3',
+  |        'amount_minor': -198,
+  |        'kind': 'WITHDRAWAL'},
+  |       {'seq': 27,
+  |        'event_id': 'e27',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 110306,
+  |        'positions': {'ABC': '4.2', 'XYZ': '0.9'},
+  |        'fees_total_minor': -4,
+  |        'source_kind': 'engine_reported'},
+  |       {'seq': 28,
+  |        'event_id': 'e28',
+  |        'type': 'ORDER_ACCEPTED',
+  |        'order_id': 'o3',
+  |        'side': 'SELL',
+  |        'instrument': 'XYZ',
+  |        'qty': '0.4'},
+  |       {'seq': 29,
+  |        'event_id': 'e29',
+  |        'type': 'FILL',
+  |        'fill_id': 'f3-0',
+  |        'order_id': 'o3',
+  |        'qty': '0.3',
+  |        'price': '3.831'},
+  |       {'seq': 30,
+  |        'event_id': 'e30',
+  |        'type': 'ACCOUNT_SNAPSHOT',
+  |        'cash_minor': 110421,
+  |        'positions': {'ABC': '4.2', 'XYZ': '0.6'},
+  |        'fees_total_minor': -4,
+  |        'source_kind': 'engine_reported'}]},
+  | )
+  | Unreliable test timings! On an initial run, this test took 255.59ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 19.59 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/home/hatch/workspace/p052-establishment/P052-cashinvariant/tests/property/test_oracle_parity.py", line 100, in test_valid_stream_matches_oracle_at_every_event
+    |     @given(source=valid_streams())
+    |                    ^^^^^^^^^
+    |   File "/home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/lib/python3.12/site-packages/hypothesis/core.py", line 1070, in test
+    |     raise DeadlineExceeded(
+    | hypothesis.errors.DeadlineExceeded: Test took 255.59ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+    +------------------------------------
+=============================== warnings summary ===============================
+tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event
+  /home/hatch/workspace/p052-establishment/P052-cashinvariant/tests/property/test_oracle_parity.py:100: HypothesisWarning: The --hypothesis-seed=20261129 option has no effect on this test, because it uses settings(derandomize=True).
+    @given(source=valid_streams())
+
+tests/property/test_oracle_parity.py::test_missing_required_snapshot_fails_closed
+  /home/hatch/workspace/p052-establishment/P052-cashinvariant/tests/property/test_oracle_parity.py:129: HypothesisWarning: The --hypothesis-seed=20261129 option has no effect on this test, because it uses settings(derandomize=True).
+    @given(source=valid_streams(), data=st.data())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/e2e/test_acceptance.py::test_upload_and_export - RuntimeError: A...
+FAILED tests/property/test_oracle_parity.py::test_valid_stream_matches_oracle_at_every_event
+2 failed, 180 passed, 2 warnings in 107.42s (0:01:47)
+[stderr]
+exit=1
+end=2026-12-19T23:18:27+00:00
+

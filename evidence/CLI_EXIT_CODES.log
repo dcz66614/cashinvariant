@@ -1,0 +1,1035 @@
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report out/CI-G.json
+FAIL (5 events)
+exit=1 (expected 1)
+{"event_count":5,"first_state_mismatch":{"causal_event_ids":["e4"],"currency":"USD","delta_minor":22502250,"event_id":"e5","expected_cash_minor":-2150,"observed_cash_minor":22500100,"seq":5,"source_kind":"engine_reported"},"first_violation":{"code":"CASH_LIMIT_BREACH","currency":"USD","event_id":"e4","expected_cash_minor":-2150,"invariant_id":"INV-06","related_event_ids":["e1","e2","e4"],"seq":4},"input_sha256":"28e012be06d6addf06e48204d31c54e1ab0cde23ad1724a67341322db2ad0e70","schema":"cashinvariant.report/v1","status":"FAIL"}
+$ .venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report out/CI-A.json
+PASS (3 events)
+exit=0 (expected 0)
+{"event_count":3,"input_sha256":"c11f3f0593f375cfccb1f3e4bba0f2aeef1befacf2793ad6e0fbda70df61e441","schema":"cashinvariant.report/v1","status":"PASS"}
+
+$ .venv/bin/python -m pytest -v tests/test_cli.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_cli.py::test_cli_exit_and_report[CI-A-valid-buy-PASS-0-None] PASSED [ 16%]
+tests/test_cli.py::test_cli_exit_and_report[CI-G-cash-update-dropped-FAIL-1-None] PASSED [ 33%]
+tests/test_cli.py::test_cli_exit_and_report[CI-M-duplicate-event-id-INVALID_INPUT-2-DUPLICATE_EVENT_ID] PASSED [ 50%]
+tests/test_cli.py::test_cli_exit_and_report[CI-L-missing-snapshot-INCOMPLETE-3-SNAPSHOT_COVERAGE_GAP] PASSED [ 66%]
+tests/test_cli.py::test_cli_missing_file PASSED                          [ 83%]
+tests/test_cli.py::test_cli_cannot_write_report_to_directory PASSED      [100%]
+
+============================== 6 passed in 4.05s ===============================
+# T013 CLI golden batch
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:17:59+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report /tmp/cashinvariant-s0-0kb4p347/CI-A-valid-buy.json --html /tmp/cashinvariant-s0-0kb4p347/CI-A-valid-buy.html
+[stdout]
+PASS (3 events)
+[stderr]
+exit=0
+end=2026-12-19T23:18:05+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:05+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-B-partial-fills.json --report /tmp/cashinvariant-s0-0kb4p347/CI-B-partial-fills.json --html /tmp/cashinvariant-s0-0kb4p347/CI-B-partial-fills.html
+[stdout]
+PASS (5 events)
+[stderr]
+exit=0
+end=2026-12-19T23:18:08+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:08+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-C-buy-then-sell.json --report /tmp/cashinvariant-s0-0kb4p347/CI-C-buy-then-sell.json --html /tmp/cashinvariant-s0-0kb4p347/CI-C-buy-then-sell.html
+[stdout]
+PASS (6 events)
+[stderr]
+exit=0
+end=2026-12-19T23:18:09+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:09+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-D-deposit-withdraw.json --report /tmp/cashinvariant-s0-0kb4p347/CI-D-deposit-withdraw.json --html /tmp/cashinvariant-s0-0kb4p347/CI-D-deposit-withdraw.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-19T23:18:11+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:11+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-E-rejected-order.json --report /tmp/cashinvariant-s0-0kb4p347/CI-E-rejected-order.json --html /tmp/cashinvariant-s0-0kb4p347/CI-E-rejected-order.html
+[stdout]
+PASS (2 events)
+[stderr]
+exit=0
+end=2026-12-19T23:18:15+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:15+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-F-partial-then-cancel.json --report /tmp/cashinvariant-s0-0kb4p347/CI-F-partial-then-cancel.json --html /tmp/cashinvariant-s0-0kb4p347/CI-F-partial-then-cancel.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-19T23:18:20+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:20+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report /tmp/cashinvariant-s0-0kb4p347/CI-G-cash-update-dropped.json --html /tmp/cashinvariant-s0-0kb4p347/CI-G-cash-update-dropped.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:18:23+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:23+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-H-fee-overdraft.json --report /tmp/cashinvariant-s0-0kb4p347/CI-H-fee-overdraft.json --html /tmp/cashinvariant-s0-0kb4p347/CI-H-fee-overdraft.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:18:28+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:28+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-I-overfill.json --report /tmp/cashinvariant-s0-0kb4p347/CI-I-overfill.json --html /tmp/cashinvariant-s0-0kb4p347/CI-I-overfill.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:18:31+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:31+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-J-oversell.json --report /tmp/cashinvariant-s0-0kb4p347/CI-J-oversell.json --html /tmp/cashinvariant-s0-0kb4p347/CI-J-oversell.html
+[stdout]
+FAIL (3 events)
+[stderr]
+exit=1
+end=2026-12-19T23:18:34+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:34+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-K-duplicate-fee.json --report /tmp/cashinvariant-s0-0kb4p347/CI-K-duplicate-fee.json --html /tmp/cashinvariant-s0-0kb4p347/CI-K-duplicate-fee.html
+[stdout]
+FAIL (7 events)
+[stderr]
+exit=1
+end=2026-12-19T23:18:36+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:36+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-L-missing-snapshot.json --report /tmp/cashinvariant-s0-0kb4p347/CI-L-missing-snapshot.json --html /tmp/cashinvariant-s0-0kb4p347/CI-L-missing-snapshot.html
+[stdout]
+INCOMPLETE (4 events)
+[stderr]
+exit=3
+end=2026-12-19T23:18:38+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:38+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-M-duplicate-event-id.json --report /tmp/cashinvariant-s0-0kb4p347/CI-M-duplicate-event-id.json --html /tmp/cashinvariant-s0-0kb4p347/CI-M-duplicate-event-id.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-M-duplicate-event-id.json': Duplicate event ID at index 1
+exit=2
+end=2026-12-19T23:18:43+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:18:43+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-N-unknown-event-type.json --report /tmp/cashinvariant-s0-0kb4p347/CI-N-unknown-event-type.json --html /tmp/cashinvariant-s0-0kb4p347/CI-N-unknown-event-type.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-N-unknown-event-type.json': Unsupported event type at index 0
+exit=2
+end=2026-12-19T23:18:46+00:00
+
+# T013 CLI golden batch
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:19+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report /tmp/cashinvariant-s0-60vudqjv/CI-A-valid-buy.json --html /tmp/cashinvariant-s0-60vudqjv/CI-A-valid-buy.html
+[stdout]
+PASS (3 events)
+[stderr]
+exit=0
+end=2026-12-19T23:26:25+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:25+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-B-partial-fills.json --report /tmp/cashinvariant-s0-60vudqjv/CI-B-partial-fills.json --html /tmp/cashinvariant-s0-60vudqjv/CI-B-partial-fills.html
+[stdout]
+PASS (5 events)
+[stderr]
+exit=0
+end=2026-12-19T23:26:31+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:31+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-C-buy-then-sell.json --report /tmp/cashinvariant-s0-60vudqjv/CI-C-buy-then-sell.json --html /tmp/cashinvariant-s0-60vudqjv/CI-C-buy-then-sell.html
+[stdout]
+PASS (6 events)
+[stderr]
+exit=0
+end=2026-12-19T23:26:33+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:33+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-D-deposit-withdraw.json --report /tmp/cashinvariant-s0-60vudqjv/CI-D-deposit-withdraw.json --html /tmp/cashinvariant-s0-60vudqjv/CI-D-deposit-withdraw.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-19T23:26:37+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:37+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-E-rejected-order.json --report /tmp/cashinvariant-s0-60vudqjv/CI-E-rejected-order.json --html /tmp/cashinvariant-s0-60vudqjv/CI-E-rejected-order.html
+[stdout]
+PASS (2 events)
+[stderr]
+exit=0
+end=2026-12-19T23:26:41+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:41+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-F-partial-then-cancel.json --report /tmp/cashinvariant-s0-60vudqjv/CI-F-partial-then-cancel.json --html /tmp/cashinvariant-s0-60vudqjv/CI-F-partial-then-cancel.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-19T23:26:47+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:47+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report /tmp/cashinvariant-s0-60vudqjv/CI-G-cash-update-dropped.json --html /tmp/cashinvariant-s0-60vudqjv/CI-G-cash-update-dropped.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:26:52+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:52+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-H-fee-overdraft.json --report /tmp/cashinvariant-s0-60vudqjv/CI-H-fee-overdraft.json --html /tmp/cashinvariant-s0-60vudqjv/CI-H-fee-overdraft.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:26:58+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:26:58+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-I-overfill.json --report /tmp/cashinvariant-s0-60vudqjv/CI-I-overfill.json --html /tmp/cashinvariant-s0-60vudqjv/CI-I-overfill.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:27:04+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:27:04+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-J-oversell.json --report /tmp/cashinvariant-s0-60vudqjv/CI-J-oversell.json --html /tmp/cashinvariant-s0-60vudqjv/CI-J-oversell.html
+[stdout]
+FAIL (3 events)
+[stderr]
+exit=1
+end=2026-12-19T23:27:08+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:27:08+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-K-duplicate-fee.json --report /tmp/cashinvariant-s0-60vudqjv/CI-K-duplicate-fee.json --html /tmp/cashinvariant-s0-60vudqjv/CI-K-duplicate-fee.html
+[stdout]
+FAIL (7 events)
+[stderr]
+exit=1
+end=2026-12-19T23:27:10+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:27:10+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-L-missing-snapshot.json --report /tmp/cashinvariant-s0-60vudqjv/CI-L-missing-snapshot.json --html /tmp/cashinvariant-s0-60vudqjv/CI-L-missing-snapshot.html
+[stdout]
+INCOMPLETE (4 events)
+[stderr]
+exit=3
+end=2026-12-19T23:27:13+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:27:13+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-M-duplicate-event-id.json --report /tmp/cashinvariant-s0-60vudqjv/CI-M-duplicate-event-id.json --html /tmp/cashinvariant-s0-60vudqjv/CI-M-duplicate-event-id.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-M-duplicate-event-id.json': Duplicate event ID at index 1
+exit=2
+end=2026-12-19T23:27:17+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=cfb308cda2487d9f83a1c1bace4ce8e3722c2b36
+start=2026-12-19T23:27:17+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.staging/t013-venv/bin/python -m cashinvariant audit examples/fixtures/CI-N-unknown-event-type.json --report /tmp/cashinvariant-s0-60vudqjv/CI-N-unknown-event-type.json --html /tmp/cashinvariant-s0-60vudqjv/CI-N-unknown-event-type.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-N-unknown-event-type.json': Unsupported event type at index 0
+exit=2
+end=2026-12-19T23:27:21+00:00
+
+# T013 CLI golden batch
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:35+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-A-valid-buy.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-A-valid-buy.html
+[stdout]
+PASS (3 events)
+[stderr]
+exit=0
+end=2026-12-19T23:44:35+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:35+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-B-partial-fills.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-B-partial-fills.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-B-partial-fills.html
+[stdout]
+PASS (5 events)
+[stderr]
+exit=0
+end=2026-12-19T23:44:36+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:36+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-C-buy-then-sell.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-C-buy-then-sell.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-C-buy-then-sell.html
+[stdout]
+PASS (6 events)
+[stderr]
+exit=0
+end=2026-12-19T23:44:36+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:36+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-D-deposit-withdraw.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-D-deposit-withdraw.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-D-deposit-withdraw.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-19T23:44:36+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:36+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-E-rejected-order.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-E-rejected-order.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-E-rejected-order.html
+[stdout]
+PASS (2 events)
+[stderr]
+exit=0
+end=2026-12-19T23:44:37+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:37+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-F-partial-then-cancel.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-F-partial-then-cancel.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-F-partial-then-cancel.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-19T23:44:37+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:37+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-G-cash-update-dropped.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-G-cash-update-dropped.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:44:38+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:38+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-H-fee-overdraft.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-H-fee-overdraft.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-H-fee-overdraft.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:44:38+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:38+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-I-overfill.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-I-overfill.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-I-overfill.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-19T23:44:39+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:39+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-J-oversell.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-J-oversell.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-J-oversell.html
+[stdout]
+FAIL (3 events)
+[stderr]
+exit=1
+end=2026-12-19T23:44:39+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:39+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-K-duplicate-fee.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-K-duplicate-fee.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-K-duplicate-fee.html
+[stdout]
+FAIL (7 events)
+[stderr]
+exit=1
+end=2026-12-19T23:44:39+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:39+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-L-missing-snapshot.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-L-missing-snapshot.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-L-missing-snapshot.html
+[stdout]
+INCOMPLETE (4 events)
+[stderr]
+exit=3
+end=2026-12-19T23:44:40+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:40+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-M-duplicate-event-id.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-M-duplicate-event-id.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-M-duplicate-event-id.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-M-duplicate-event-id.json': Duplicate event ID at index 1
+exit=2
+end=2026-12-19T23:44:40+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=ca074c29046520b82a695f9832f9797820f5febb
+start=2026-12-19T23:44:40+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-N-unknown-event-type.json --report /tmp/cashinvariant-s0-adhyfo1q/CI-N-unknown-event-type.json --html /tmp/cashinvariant-s0-adhyfo1q/CI-N-unknown-event-type.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-N-unknown-event-type.json': Unsupported event type at index 0
+exit=2
+end=2026-12-19T23:44:41+00:00
+
+# T013 CLI golden batch
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:16+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report /tmp/cashinvariant-s0-2hwh_160/CI-A-valid-buy.json --html /tmp/cashinvariant-s0-2hwh_160/CI-A-valid-buy.html
+[stdout]
+PASS (3 events)
+[stderr]
+exit=0
+end=2026-12-20T00:11:17+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:17+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-B-partial-fills.json --report /tmp/cashinvariant-s0-2hwh_160/CI-B-partial-fills.json --html /tmp/cashinvariant-s0-2hwh_160/CI-B-partial-fills.html
+[stdout]
+PASS (5 events)
+[stderr]
+exit=0
+end=2026-12-20T00:11:17+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:17+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-C-buy-then-sell.json --report /tmp/cashinvariant-s0-2hwh_160/CI-C-buy-then-sell.json --html /tmp/cashinvariant-s0-2hwh_160/CI-C-buy-then-sell.html
+[stdout]
+PASS (6 events)
+[stderr]
+exit=0
+end=2026-12-20T00:11:17+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:17+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-D-deposit-withdraw.json --report /tmp/cashinvariant-s0-2hwh_160/CI-D-deposit-withdraw.json --html /tmp/cashinvariant-s0-2hwh_160/CI-D-deposit-withdraw.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-20T00:11:18+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:18+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-E-rejected-order.json --report /tmp/cashinvariant-s0-2hwh_160/CI-E-rejected-order.json --html /tmp/cashinvariant-s0-2hwh_160/CI-E-rejected-order.html
+[stdout]
+PASS (2 events)
+[stderr]
+exit=0
+end=2026-12-20T00:11:18+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:18+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-F-partial-then-cancel.json --report /tmp/cashinvariant-s0-2hwh_160/CI-F-partial-then-cancel.json --html /tmp/cashinvariant-s0-2hwh_160/CI-F-partial-then-cancel.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-20T00:11:19+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:19+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report /tmp/cashinvariant-s0-2hwh_160/CI-G-cash-update-dropped.json --html /tmp/cashinvariant-s0-2hwh_160/CI-G-cash-update-dropped.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:11:19+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:19+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-H-fee-overdraft.json --report /tmp/cashinvariant-s0-2hwh_160/CI-H-fee-overdraft.json --html /tmp/cashinvariant-s0-2hwh_160/CI-H-fee-overdraft.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:11:20+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:20+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-I-overfill.json --report /tmp/cashinvariant-s0-2hwh_160/CI-I-overfill.json --html /tmp/cashinvariant-s0-2hwh_160/CI-I-overfill.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:11:20+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:20+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-J-oversell.json --report /tmp/cashinvariant-s0-2hwh_160/CI-J-oversell.json --html /tmp/cashinvariant-s0-2hwh_160/CI-J-oversell.html
+[stdout]
+FAIL (3 events)
+[stderr]
+exit=1
+end=2026-12-20T00:11:21+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:21+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-K-duplicate-fee.json --report /tmp/cashinvariant-s0-2hwh_160/CI-K-duplicate-fee.json --html /tmp/cashinvariant-s0-2hwh_160/CI-K-duplicate-fee.html
+[stdout]
+FAIL (7 events)
+[stderr]
+exit=1
+end=2026-12-20T00:11:21+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:21+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-L-missing-snapshot.json --report /tmp/cashinvariant-s0-2hwh_160/CI-L-missing-snapshot.json --html /tmp/cashinvariant-s0-2hwh_160/CI-L-missing-snapshot.html
+[stdout]
+INCOMPLETE (4 events)
+[stderr]
+exit=3
+end=2026-12-20T00:11:21+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:21+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-M-duplicate-event-id.json --report /tmp/cashinvariant-s0-2hwh_160/CI-M-duplicate-event-id.json --html /tmp/cashinvariant-s0-2hwh_160/CI-M-duplicate-event-id.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-M-duplicate-event-id.json': Duplicate event ID at index 1
+exit=2
+end=2026-12-20T00:11:22+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=60912c78f719405b4af6474f527f87a8977a11a1
+start=2026-12-20T00:11:22+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-N-unknown-event-type.json --report /tmp/cashinvariant-s0-2hwh_160/CI-N-unknown-event-type.json --html /tmp/cashinvariant-s0-2hwh_160/CI-N-unknown-event-type.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-N-unknown-event-type.json': Unsupported event type at index 0
+exit=2
+end=2026-12-20T00:11:22+00:00
+
+# T013 CLI golden batch
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:55+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-A-valid-buy.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-A-valid-buy.html
+[stdout]
+PASS (3 events)
+[stderr]
+exit=0
+end=2026-12-20T00:36:55+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:55+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-B-partial-fills.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-B-partial-fills.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-B-partial-fills.html
+[stdout]
+PASS (5 events)
+[stderr]
+exit=0
+end=2026-12-20T00:36:56+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:56+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-C-buy-then-sell.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-C-buy-then-sell.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-C-buy-then-sell.html
+[stdout]
+PASS (6 events)
+[stderr]
+exit=0
+end=2026-12-20T00:36:57+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:57+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-D-deposit-withdraw.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-D-deposit-withdraw.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-D-deposit-withdraw.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-20T00:36:57+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:57+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-E-rejected-order.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-E-rejected-order.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-E-rejected-order.html
+[stdout]
+PASS (2 events)
+[stderr]
+exit=0
+end=2026-12-20T00:36:57+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:57+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-F-partial-then-cancel.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-F-partial-then-cancel.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-F-partial-then-cancel.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-20T00:36:58+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:58+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-G-cash-update-dropped.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-G-cash-update-dropped.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:36:58+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:58+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-H-fee-overdraft.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-H-fee-overdraft.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-H-fee-overdraft.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:36:59+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:59+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-I-overfill.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-I-overfill.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-I-overfill.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:36:59+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:59+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-J-oversell.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-J-oversell.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-J-oversell.html
+[stdout]
+FAIL (3 events)
+[stderr]
+exit=1
+end=2026-12-20T00:36:59+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:36:59+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-K-duplicate-fee.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-K-duplicate-fee.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-K-duplicate-fee.html
+[stdout]
+FAIL (7 events)
+[stderr]
+exit=1
+end=2026-12-20T00:37:00+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:37:00+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-L-missing-snapshot.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-L-missing-snapshot.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-L-missing-snapshot.html
+[stdout]
+INCOMPLETE (4 events)
+[stderr]
+exit=3
+end=2026-12-20T00:37:00+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:37:00+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-M-duplicate-event-id.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-M-duplicate-event-id.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-M-duplicate-event-id.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-M-duplicate-event-id.json': Duplicate event ID at index 1
+exit=2
+end=2026-12-20T00:37:01+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=262e2c8ed4cfcce9052d2bd9660f47496458778d
+start=2026-12-20T00:37:01+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-N-unknown-event-type.json --report /tmp/cashinvariant-s0-feuqa8t0/CI-N-unknown-event-type.json --html /tmp/cashinvariant-s0-feuqa8t0/CI-N-unknown-event-type.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-N-unknown-event-type.json': Unsupported event type at index 0
+exit=2
+end=2026-12-20T00:37:01+00:00
+
+# T013 CLI golden batch
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:29+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-A-valid-buy.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-A-valid-buy.html
+[stdout]
+PASS (3 events)
+[stderr]
+exit=0
+end=2026-12-20T00:53:30+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:30+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-B-partial-fills.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-B-partial-fills.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-B-partial-fills.html
+[stdout]
+PASS (5 events)
+[stderr]
+exit=0
+end=2026-12-20T00:53:31+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:31+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-C-buy-then-sell.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-C-buy-then-sell.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-C-buy-then-sell.html
+[stdout]
+PASS (6 events)
+[stderr]
+exit=0
+end=2026-12-20T00:53:31+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:31+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-D-deposit-withdraw.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-D-deposit-withdraw.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-D-deposit-withdraw.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-20T00:53:32+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:32+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-E-rejected-order.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-E-rejected-order.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-E-rejected-order.html
+[stdout]
+PASS (2 events)
+[stderr]
+exit=0
+end=2026-12-20T00:53:33+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:33+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-F-partial-then-cancel.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-F-partial-then-cancel.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-F-partial-then-cancel.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-20T00:53:34+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:34+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-G-cash-update-dropped.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-G-cash-update-dropped.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:53:35+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:35+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-H-fee-overdraft.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-H-fee-overdraft.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-H-fee-overdraft.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:53:36+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:36+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-I-overfill.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-I-overfill.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-I-overfill.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T00:53:36+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:36+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-J-oversell.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-J-oversell.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-J-oversell.html
+[stdout]
+FAIL (3 events)
+[stderr]
+exit=1
+end=2026-12-20T00:53:37+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:37+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-K-duplicate-fee.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-K-duplicate-fee.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-K-duplicate-fee.html
+[stdout]
+FAIL (7 events)
+[stderr]
+exit=1
+end=2026-12-20T00:53:38+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:38+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-L-missing-snapshot.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-L-missing-snapshot.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-L-missing-snapshot.html
+[stdout]
+INCOMPLETE (4 events)
+[stderr]
+exit=3
+end=2026-12-20T00:53:38+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:38+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-M-duplicate-event-id.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-M-duplicate-event-id.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-M-duplicate-event-id.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-M-duplicate-event-id.json': Duplicate event ID at index 1
+exit=2
+end=2026-12-20T00:53:39+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=b33bca8e5441cacffa61eb55227a4712d7dd353c
+start=2026-12-20T00:53:39+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-N-unknown-event-type.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-N-unknown-event-type.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-k5ey3q68/CI-N-unknown-event-type.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-N-unknown-event-type.json': Unsupported event type at index 0
+exit=2
+end=2026-12-20T00:53:39+00:00
+
+# T013 CLI golden batch
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:32+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-A-valid-buy.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-A-valid-buy.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-A-valid-buy.html
+[stdout]
+PASS (3 events)
+[stderr]
+exit=0
+end=2026-12-20T01:00:32+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:32+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-B-partial-fills.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-B-partial-fills.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-B-partial-fills.html
+[stdout]
+PASS (5 events)
+[stderr]
+exit=0
+end=2026-12-20T01:00:33+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:33+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-C-buy-then-sell.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-C-buy-then-sell.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-C-buy-then-sell.html
+[stdout]
+PASS (6 events)
+[stderr]
+exit=0
+end=2026-12-20T01:00:34+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:34+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-D-deposit-withdraw.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-D-deposit-withdraw.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-D-deposit-withdraw.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-20T01:00:34+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:34+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-E-rejected-order.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-E-rejected-order.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-E-rejected-order.html
+[stdout]
+PASS (2 events)
+[stderr]
+exit=0
+end=2026-12-20T01:00:35+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:35+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-F-partial-then-cancel.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-F-partial-then-cancel.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-F-partial-then-cancel.html
+[stdout]
+PASS (4 events)
+[stderr]
+exit=0
+end=2026-12-20T01:00:35+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:35+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-G-cash-update-dropped.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-G-cash-update-dropped.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-G-cash-update-dropped.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T01:00:36+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:36+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-H-fee-overdraft.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-H-fee-overdraft.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-H-fee-overdraft.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T01:00:36+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:36+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-I-overfill.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-I-overfill.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-I-overfill.html
+[stdout]
+FAIL (5 events)
+[stderr]
+exit=1
+end=2026-12-20T01:00:37+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:37+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-J-oversell.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-J-oversell.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-J-oversell.html
+[stdout]
+FAIL (3 events)
+[stderr]
+exit=1
+end=2026-12-20T01:00:37+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:37+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-K-duplicate-fee.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-K-duplicate-fee.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-K-duplicate-fee.html
+[stdout]
+FAIL (7 events)
+[stderr]
+exit=1
+end=2026-12-20T01:00:38+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:38+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-L-missing-snapshot.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-L-missing-snapshot.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-L-missing-snapshot.html
+[stdout]
+INCOMPLETE (4 events)
+[stderr]
+exit=3
+end=2026-12-20T01:00:38+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:38+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-M-duplicate-event-id.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-M-duplicate-event-id.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-M-duplicate-event-id.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-M-duplicate-event-id.json': Duplicate event ID at index 1
+exit=2
+end=2026-12-20T01:00:39+00:00
+
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:39+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m cashinvariant audit examples/fixtures/CI-N-unknown-event-type.json --report /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-N-unknown-event-type.json --html /home/hatch/workspace/tmp-cache/tmp/cashinvariant-s0-2st75iag/CI-N-unknown-event-type.html
+[stdout]
+INVALID_INPUT (0 events)
+[stderr]
+cashinvariant audit: 'examples/fixtures/CI-N-unknown-event-type.json': Unsupported event type at index 0
+exit=2
+end=2026-12-20T01:00:39+00:00
+

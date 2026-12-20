@@ -1,0 +1,10 @@
+== negative control: append one byte to README.md ==
+tampered README.md (+1 byte)
+[PASS] (a) members=141 expected=141
+[FAIL] (b) sha256/bytes checked=139 mismatches=['README.md']
+[FAIL] (c) git blob hashes checked=139 mismatches=['README.md']
+[PASS] (d) recomputed_tree=f9989ce1a00464855733ff87a2e67b760c5c740d freeze_tree=f9989ce1a00464855733ff87a2e67b760c5c740d freeze_commit=d7e530926f7808d526403426aa1494aa74289364
+[PASS] (e) SHA256SUMS.txt agrees with manifest
+[PASS] (f) release/cashinvariant-1.0.1-py3-none-any.whl: not present, skipped; release/cashinvariant-1.0.1.tar.gz: not present, skipped; release/P052-cashinvariant.bundle: not present, skipped
+VERIFY_RELEASE: FAIL project=P052 CashInvariant version=1.0.1 freeze_commit=d7e530926f7808d526403426aa1494aa74289364 files=139
+tampered exit=1 (expected 1)

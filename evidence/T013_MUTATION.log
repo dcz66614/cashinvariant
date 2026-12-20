@@ -1,0 +1,19 @@
+cwd=/home/hatch/workspace/p052-establishment/P052-cashinvariant
+base_commit=10e1a4ebf46188df6dd5f6e3fba0665e272991cf
+start=2026-12-20T01:00:21+00:00
+$ /home/hatch/workspace/p052-establishment/P052-cashinvariant/.venv/bin/python -m pytest -q -v tests/mutation
+[stdout]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/p052-establishment/P052-cashinvariant
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1, anyio-4.16.0
+collected 5 items
+
+tests/mutation/test_defect_detection.py .....                            [100%]
+
+============================== 5 passed in 0.49s ===============================
+[stderr]
+exit=0
+end=2026-12-20T01:00:22+00:00
+
